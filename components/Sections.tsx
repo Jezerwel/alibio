@@ -211,7 +211,7 @@ export function SiteFooter() {
           <div className="footer__legal">
             <span>&copy; 2026 {site.name}</span>
             <div className="socials"></div>
-            <a className="credits" href={withBase("/credits.html")}>Photographs via Wikimedia Commons</a>
+            <a className="credits" href={withBase("/credits")}>Photographs via Wikimedia Commons</a>
           </div>
         </div>
       </div>

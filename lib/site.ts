@@ -5,7 +5,7 @@
 /** the site's path prefix: '' locally, '/alibio' on GitHub Pages (set by the deploy workflow) */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /** prefixes every root path in a string (a src, an href or a whole srcset) with the base path */
-export const withBase = (s: string) => s.replace(/(^|[\s,])\/(assets|credits\.html|share\.jpg)/g, `$1${basePath}/$2`);
+export const withBase = (s: string) => s.replace(/(^|[\s,])\/(assets|credits|share\.jpg)/g, `$1${basePath}/$2`);
 
 export type Photo = {
   id: string;
