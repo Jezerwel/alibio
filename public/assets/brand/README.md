@@ -1,10 +1,14 @@
 # Logos
 
-Taken from page 4 of the brand board (Brand Board & Instagram Grid Proposal), as exact vector shapes where the board has them.
+The Amihan Group of Properties logos, traced from the client's brand board and built as SVG by `scripts/build-logo.py` (the emblem as paths, the type as Cinzel outlines). Rebuild them with:
 
-- `alibio-lockup.svg`: the secondary logo, the house-and-leaf mark beside the "alíbío" wordmark. Used in the site's nav at 32px tall (28px on a phone).
-- `alibio-mark.svg`: the brand mark, the house with the leaf cut out. Used as the favicon and wherever the name is already on screen.
-- `alibio-wordmark.svg`: "alíbío" in TT Ramillas with the two tilted i-dots.
-- `alibio-arch.png`: the arch of the primary logo. The board holds it only as a picture (748 x 334), so it is a PNG; with "ALIBIO" in TT Ramillas Bold beneath it, it forms the primary logo, used in ivory on the navy footer.
+```
+python scripts/build-logo.py <dir with cinzel-500.ttf> public/assets/brand
+```
 
-The files are charcoal (#1e1c1c). The site repo also has ivory copies (`-ivory.svg`) for the navy band. Keep clear space of half the mark's height around every logo; never stretch, recolour outside the palette, or set it on a photograph.
+- `amihan-emblem.svg`: the emblem alone, the A of wind strokes over a sun, an island and the sea, in brushed gold and deep green. Used as the favicon.
+- `amihan-lockup.svg`: the emblem beside "AMIHAN" over "GROUP OF PROPERTIES". Used in the site's nav at 40px tall (32px on a phone).
+- `amihan-logo.svg`: the full logo, the emblem above "AMIHAN" and "GROUP OF PROPERTIES" between two rules, in green and gold for light grounds.
+- `amihan-logo-cream.svg`: the full logo in cream and gold for the deep green footer band. Used there at 120px tall (96px on a phone).
+
+Colours: brushed gold `#d8b878` / `#b38c4f` / `#8f6b34` (a gradient), deep green `#1e3a2b`, cream `#f3eee5`. Never stretch or redraw a logo, recolour it outside these colours, or set it on a photograph.

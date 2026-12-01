@@ -1,8 +1,10 @@
 import { site } from '@/lib/site';
+import { withBase } from '@/lib/site';
 
 const links = [
-  { href: '#homes', label: 'Condos' },
-  { href: '#visit', label: 'Locations' },
+  { href: '#visit', label: 'Destinations' },
+  { href: '#resort', label: 'Resort' },
+  { href: '#residences', label: 'Residences' },
   { href: '#booking', label: 'Booking' },
 ];
 
@@ -12,7 +14,7 @@ export function SiteHeader() {
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <a className="nav__logo" href="#top">
-          <img className="logo-lockup" src="/assets/brand/alibio-lockup.svg" alt={site.name} width={91} height={32} />
+          <img className="logo-lockup" src={withBase("/assets/brand/amihan-lockup.svg")} alt={site.name} width={180} height={40} />
         </a>
         <nav className="nav__links" aria-label="Main">
           {links.map((l) => (
@@ -22,7 +24,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href="#homes">{site.mainAction}</a>
+          <a className="btn btn--primary" href="#residences">{site.mainAction}</a>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

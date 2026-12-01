@@ -1,12 +1,12 @@
-// type: place (furnished condos for short stays, every one booked on Airbnb)
-// deal: hero place (printed), nav nav-cards (re-dealt to plain words: the menu repeated the condo photos),
-// footer footer-columns, rhythm colour-band (the close on .ground-brand, navy #013160 from the client's kit),
-// buttons arrow, mark: the client's logos from the brand board (page 4), the offer as rooms (row, four),
-// the place's composition bleed (#cities), type moment address not used (four cities, no one street)
-// palette: the client's own kit (start.mjs brand); type: TT Ramillas / Proxima Nova, Literata / Figtree as fallback
+// type: place (Amihan Group of Properties: six condo residences and a beach resort, every one booked on Airbnb)
+// deal: hero place (printed), nav plain words, footer footer-columns, rhythm colour-band (the close on .ground-brand,
+// the brand's deep green #1e3a2b), buttons arrow, mark: the client's logo (brand board, redrawn as SVG),
+// the offer as rooms (row, six), the place as tall-small (#resort), type moment not used (seven places, no one street)
+// palette: the client's own (start.mjs brand: cream, deep green, gold from the brand board); type garamond
+// (EB Garamond / Jost), the kit pairing nearest the board's classical serif; display tracking 0 (ui.bans)
 // moments: word-highlight in #booking
 import { SiteHeader } from '@/components/SiteHeader';
-import { ActionBar, Booking, Cities, Condos, Hero, Locations, SiteFooter } from '@/components/Sections';
+import { ActionBar, Booking, Destinations, Hero, Residences, Resort, SiteFooter } from '@/components/Sections';
 
 export default function Home() {
   return (
@@ -14,9 +14,9 @@ export default function Home() {
       <SiteHeader />
       <main id="top">
         <Hero />
-        <Locations />
-        <Condos />
-        <Cities />
+        <Destinations />
+        <Resort />
+        <Residences />
         <Booking />
       </main>
       <SiteFooter />

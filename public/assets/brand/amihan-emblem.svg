@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 16 772 640" width="772" height="640" role="img" aria-label="Amihan"><defs><linearGradient id="amihan-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b878"/><stop offset=".55" stop-color="#b38c4f"/><stop offset="1" stop-color="#8f6b34"/></linearGradient></defs><path fill="url(#amihan-gold)" d="M64 554 C166 434 294 232 398 42 C405 36 416 38 420 46 C324 240 204 446 100 554 Z"/>
+<path fill="url(#amihan-gold)" d="M400 48 C406 36 424 34 432 44 L542 334 C528 344 506 348 488 344 Z"/>
+<path fill="url(#amihan-gold)" d="M318 300 C410 262 520 196 604 92 C613 86 618 94 612 101 C548 206 440 284 336 326 Z"/>
+<path fill="url(#amihan-gold)" d="M302 350 C420 306 556 250 650 142 C659 136 664 144 657 151 C580 266 440 330 318 380 Z"/>
+<path fill="url(#amihan-gold)" d="M266 388 C368 290 518 246 622 288 C678 310 714 364 718 442 C719 451 709 453 706 444 C690 380 652 338 602 320 C510 288 390 324 294 416 Z"/>
+<path fill="url(#amihan-gold)" d="M430 456 A88 88 0 0 1 606 456 Z"/>
+<path fill="url(#amihan-gold)" d="M300 468 H784 V474 H300 Z M436 490 H700 V495 H436 Z M466 509 H668 V514 H466 Z M492 527 H636 V531 H492 Z M518 544 H602 V548 H518 Z"/>
+<path fill="url(#amihan-gold)" d="M58 556 C184 464 320 442 432 474 C536 504 618 526 726 506 C642 548 540 544 430 506 C322 474 192 490 58 556 Z"/>
+<path fill="#1e3a2b" d="M292 458 C330 446 368 436 400 426 C428 416 448 400 470 398 C488 397 500 410 520 418 C556 430 600 442 652 458 Z"/>
+<path fill="#1e3a2b" d="M80 568 C206 498 330 514 430 554 C524 592 628 586 728 506 C672 606 550 644 426 616 C318 592 218 546 80 568 Z"/></svg>

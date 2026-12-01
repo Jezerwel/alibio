@@ -1,6 +1,11 @@
-// Alibio's content in one place. The six condos' locations come from the client (Davao City; Saint Dominique in
-// Iloilo City; Boracay Newcoast; Subic); Makati and Cebu City, and every price, size, amenity and photograph,
-// are stand-ins until the real listings arrive. Replace each `airbnbUrl` with the condo's own Airbnb listing.
+// Amihan Group of Properties: the content in one place. The seven destinations and their names come from the
+// client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and every
+// photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` with the listing's own link.
+
+/** the site's path prefix: '' locally, '/alibio' on GitHub Pages (set by the deploy workflow) */
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+/** prefixes every root path in a string (a src, an href or a whole srcset) with the base path */
+export const withBase = (s: string) => s.replace(/(^|[\s,])\/(assets|credits\.html|share\.jpg)/g, `$1${basePath}/$2`);
 
 export type Photo = {
   id: string;
@@ -12,17 +17,24 @@ export type Photo = {
   full?: number;
 };
 
-export type Amenity = 'wifi' | 'aircon' | 'kitchen' | 'pool' | 'parking' | 'workspace' | 'washer' | 'beach';
+export type Amenity = 'wifi' | 'aircon' | 'kitchen' | 'pool' | 'parking' | 'workspace' | 'washer' | 'beach' | 'breakfast';
 
-export type Condo = {
+/** the icon the brand board gives each destination */
+export type Mark = 'resort' | 'church' | 'tower' | 'wave' | 'plane' | 'mountain';
+
+export type Property = {
   slug: string;
   name: string;
+  kind: 'resort' | 'residence';
+  /** the location as the brand board writes it */
+  location: string;
+  /** district and city for the map search */
   district: string;
   city: string;
-  kind: 'city' | 'beach';
+  mark: Mark;
   pricePerNight: number;
   layout: string;
-  areaM2: number;
+  areaM2?: number;
   guests: number;
   summary: string;
   amenities: readonly Amenity[];
@@ -31,79 +43,100 @@ export type Condo = {
 };
 
 export const site = {
-  name: 'Alibio',
-  tagline: 'Comfort that puts you at ease',
+  name: 'Amihan Group of Properties',
+  shortName: 'Amihan',
+  tagline: 'Places that feel like home',
   mainAction: 'Book a stay',
-  email: 'hello@alibio.example',
+  email: 'hello@amihan.example',
   checkIn: 'From 14:00, self check-in',
   checkOut: 'By 11:00',
 } as const;
 
-const img = (id: string, alt: string, width: number, height: number): Photo => ({ id, alt, width, height, widths: [320, 500, 960], full: 1280 });
+const img = (id: string, alt: string, width: number, height: number, full = 1280): Photo => ({ id, alt, width, height, widths: [320, 500, 960], full });
 
-export const condos: readonly Condo[] = [
+export const resort: Property = {
+  slug: 'sol-del-mar', name: 'Amihan Sol del Mar Resort', kind: 'resort',
+  location: 'Antique, Philippines', district: 'Culasi', city: 'Antique', mark: 'resort',
+  pricePerNight: 4800, layout: 'Beachfront room', guests: 3,
+  summary: 'Rooms a few steps from the sand on the west coast of Panay, with breakfast and the sea out front.',
+  amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
+  airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
+  photo: img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720),
+};
+
+export const residences: readonly Property[] = [
   {
-    slug: 'saint-dominique', name: 'Condo at Saint Dominique', district: 'Iloilo Business Park', city: 'Iloilo City', kind: 'city',
+    slug: 'saint-dominique', name: 'Saint Dominique', kind: 'residence',
+    location: 'Iloilo City', district: 'Iloilo Business Park', city: 'Iloilo City', mark: 'church',
     pricePerNight: 4300, layout: '2 bedrooms', areaM2: 64, guests: 5,
-    summary: 'A two-bedroom unit in the Saint Dominique tower, with a full kitchen and a balcony over the business park.',
+    summary: 'A two-bedroom unit with a full kitchen and a balcony over Iloilo Business Park.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking', 'washer'],
     airbnbUrl: 'https://www.airbnb.com/s/Iloilo-City--Philippines/homes',
     photo: img('f73183392', 'A kitchen with wood cabinets, a black fridge and a granite island', 960, 657),
   },
   {
-    slug: 'bajada', name: 'Condo in Bajada', district: 'Bajada', city: 'Davao City', kind: 'city',
-    pricePerNight: 2650, layout: '1 bedroom', areaM2: 38, guests: 2,
-    summary: 'A one-bedroom with a dining corner by the window, north of the city centre.',
+    slug: 'smdc-pampanga', name: 'SMDC Residence', kind: 'residence',
+    location: 'Pampanga', district: 'San Fernando', city: 'Pampanga', mark: 'tower',
+    pricePerNight: 2600, layout: '1 bedroom', areaM2: 35, guests: 3,
+    summary: 'A one-bedroom with a separate living room and balcony, an hour from Clark airport.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
-    airbnbUrl: 'https://www.airbnb.com/s/Davao-City--Philippines/homes',
-    photo: img('f165047557', 'A dining corner by a floor-to-ceiling window with shelves and four chairs', 960, 720),
+    airbnbUrl: 'https://www.airbnb.com/s/Pampanga--Philippines/homes',
+    photo: img('f187101720', 'A living room with a tan sofa, a low table and a balcony door', 960, 640),
   },
   {
-    slug: 'boracay-newcoast', name: 'Condo in Boracay Newcoast', district: 'Newcoast', city: 'Boracay', kind: 'beach',
+    slug: 'smdc-quezon-city', name: 'SMDC Residence', kind: 'residence',
+    location: 'Quezon City', district: 'Cubao', city: 'Quezon City', mark: 'tower',
+    pricePerNight: 2400, layout: 'Studio', areaM2: 24, guests: 2,
+    summary: 'A bright studio with a window wall and a desk, close to the malls and trains of Cubao.',
+    amenities: ['wifi', 'aircon', 'kitchen', 'workspace', 'washer'],
+    airbnbUrl: 'https://www.airbnb.com/s/Quezon-City--Philippines/homes',
+    photo: img('f147942740', 'A bright studio with a window wall, plants and a small dining table', 960, 640),
+  },
+  {
+    slug: 'coastal-coast', name: 'Coastal Coast Residence', kind: 'residence',
+    location: 'Boracay', district: 'Newcoast', city: 'Boracay', mark: 'wave',
     pricePerNight: 5200, layout: '1 bedroom', areaM2: 40, guests: 4,
-    summary: 'A one-bedroom in Boracay Newcoast, with a queen bed, a sofa bed and the pool a floor down.',
+    summary: 'A one-bedroom in Newcoast with a queen bed, a sofa bed and the pool a floor down.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
     airbnbUrl: 'https://www.airbnb.com/s/Boracay--Philippines/homes',
     photo: img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720),
   },
   {
-    slug: 'subic', name: 'Condo in Subic Bay Freeport', district: 'Subic Bay Freeport', city: 'Subic', kind: 'beach',
-    pricePerNight: 2800, layout: 'Studio', areaM2: 30, guests: 2,
-    summary: 'A studio inside the Freeport, a short drive from the bay and the beaches of Zambales.',
-    amenities: ['wifi', 'aircon', 'kitchen', 'parking', 'beach'],
-    airbnbUrl: 'https://www.airbnb.com/s/Subic--Philippines/homes',
+    slug: 'megaworld-naia', name: 'Megaworld Residence', kind: 'residence',
+    location: 'NAIA, Metro Manila', district: 'Newport City', city: 'Pasay', mark: 'plane',
+    pricePerNight: 3100, layout: 'Studio', areaM2: 28, guests: 2,
+    summary: 'A studio suite with a dining table for four, a short ride from the NAIA terminals.',
+    amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking'],
+    airbnbUrl: 'https://www.airbnb.com/s/Pasay--Philippines/homes',
     photo: img('f27294315', 'A suite with a dining table for four, an armchair and a bed beyond', 960, 636),
   },
   {
-    slug: 'salcedo', name: 'Condo in Salcedo Village', district: 'Salcedo Village', city: 'Makati', kind: 'city',
-    pricePerNight: 2950, layout: 'Studio', areaM2: 26, guests: 2,
-    summary: 'A bright studio with a window wall and a desk, a walk from the offices of Makati.',
-    amenities: ['wifi', 'aircon', 'kitchen', 'workspace', 'washer'],
-    airbnbUrl: 'https://www.airbnb.com/s/Makati--Philippines/homes',
-    photo: img('f147942740', 'A bright studio with a window wall, plants and a small dining table', 960, 640),
-  },
-  {
-    slug: 'it-park', name: 'Condo in IT Park', district: 'IT Park', city: 'Cebu City', kind: 'city',
-    pricePerNight: 3400, layout: '1 bedroom', areaM2: 42, guests: 3,
-    summary: 'A one-bedroom with a separate living room and balcony, in the middle of Cebu IT Park.',
+    slug: 'megaworld-davao', name: 'Megaworld Residence', kind: 'residence',
+    location: 'Davao City', district: 'Lanang', city: 'Davao City', mark: 'mountain',
+    pricePerNight: 2650, layout: '1 bedroom', areaM2: 38, guests: 2,
+    summary: 'A one-bedroom with a dining corner by the window, in Lanang on the north side of the city.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
-    airbnbUrl: 'https://www.airbnb.com/s/Cebu-City--Philippines/homes',
-    photo: img('f187101720', 'A living room with a tan sofa, a low table and a balcony door', 960, 640),
+    airbnbUrl: 'https://www.airbnb.com/s/Davao-City--Philippines/homes',
+    photo: img('f165047557', 'A dining corner by a floor-to-ceiling window with shelves and four chairs', 960, 720),
   },
 ];
 
+/** the seven destinations in the brand board's order */
+export const destinations: readonly Property[] = [resort, ...residences];
+
 export const amenityLabel: Record<Amenity, string> = {
-  wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool',
-  parking: 'Parking', workspace: 'Desk for work', washer: 'Washer', beach: 'Near the beach',
+  wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool', parking: 'Parking',
+  workspace: 'Desk for work', washer: 'Washer', beach: 'On or near the beach', breakfast: 'Breakfast',
 };
 
 export const peso = (n: number) => `₱${n.toLocaleString('en-US')}`;
 
-export const lowestPrice = Math.min(...condos.map((c) => c.pricePerNight));
+export const lowestPrice = Math.min(...destinations.map((p) => p.pricePerNight));
 
-export const mapSearch = (district: string, city: string) =>
-  `https://www.openstreetmap.org/search?query=${encodeURIComponent(`${district} ${city}`)}`;
+/** a Google Maps search for the district and city */
+export const mapSearch = (p: Property) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.district}, ${p.city}, Philippines`)}`;
 
 /** srcset for a fetched photograph: its sized files, then the largest */
-export const srcSet = (p: Photo) =>
-  [...p.widths.map((w) => `/assets/img/photo-${p.id}-${w}.webp ${w}w`), ...(p.full ? [`/assets/img/photo-${p.id}.webp ${p.full}w`] : [])].join(', ');
+export const srcSet = (p: Photo) => withBase(
+  [...p.widths.map((w) => `/assets/img/photo-${p.id}-${w}.webp ${w}w`), ...(p.full ? [`/assets/img/photo-${p.id}.webp ${p.full}w`] : [])].join(', '));

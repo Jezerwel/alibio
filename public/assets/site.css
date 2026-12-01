@@ -1,28 +1,21 @@
-/* the client's brand kit (Alibio, sea kit) through start.mjs brand: ivory ground, charcoal ink, navy brand band;
-   the action is the kit's blue green (#076d6f, 5.1:1 on the ivory, its ivory label 5.1:1) */
+/* Amihan Group of Properties, from the client's brand board through start.mjs brand: a warm cream ground, a deep
+   green ink and brand band, brushed gold in the logo and the destination icons. Type: EB Garamond / Jost (the kit
+   pairing nearest the board's classical serif). Display tracking 0: the user's rule ui.bans forbids negative tracking. */
 :root {
-  --p-bg: #f3e9df; --p-surface: #e7ddd4; --p-ink: #1e1c1c; --p-muted: #605c59;
-  --p-accent: #013160; --p-accent-ink: #f3e9df; --p-action: #076d6f; --p-action-ink: #f3e9df;
-  --p-inv-bg: #1e1c1c; --p-inv-surface: #2a2827; --p-inv-ink: #f3e9df; --p-inv-muted: #9a948e;
-  --p-inv-accent: #f3e9df; --p-inv-accent-ink: #1e1c1c; --p-inv-action: #f3e9df; --p-inv-action-ink: #1e1c1c;
-  --font-display: "TT Ramillas", "Literata", Georgia, serif;
-  --font-text: "Proxima Nova", "proxima-nova", "Figtree", system-ui, sans-serif;
+  --p-bg: #f3eee5; --p-surface: #e8e0d2; --p-ink: #1b2620; --p-muted: #596059;
+  --p-accent: #1e3a2b; --p-accent-ink: #f3eee5; --p-action: #1e3a2b; --p-action-ink: #f3eee5;
+  --p-inv-bg: #1b2620; --p-inv-surface: #28322b; --p-inv-ink: #f3eee5; --p-inv-muted: #999b93;
+  --p-inv-accent: #f3eee5; --p-inv-accent-ink: #1b2620; --p-inv-action: #f3eee5; --p-inv-action-ink: #1b2620;
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-text: "Jost", system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: -0.02em;
+  --display-tracking: 0;
+  --gold: #8a6a32;   /* the destination icons: 4.3:1 on the cream */
 }
-/* the brand kit's faces: TT Ramillas (headings) and Proxima Nova (text). Both are paid fonts: put the licensed web
-   files in assets/fonts/ under these names (assets/fonts/README.md). Until they are there, an installed copy is used
-   through local(), else Literata and Figtree stand in. */
-@font-face { font-family: "TT Ramillas"; font-weight: 400; font-style: normal; font-display: swap;
-  src: local("TT Ramillas"), local("TTRamillas-Regular"), url("fonts/TTRamillas-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Proxima Nova"; font-weight: 400; font-style: normal; font-display: swap;
-  src: local("Proxima Nova"), local("ProximaNova-Regular"), url("fonts/ProximaNova-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Proxima Nova"; font-weight: 500; font-style: normal; font-display: swap;
-  src: local("Proxima Nova Medium"), local("ProximaNova-Medium"), url("fonts/ProximaNova-Medium.woff2") format("woff2"); }
 
   /* page CSS */
   /* condo card: name, price a night, city and facts, the Airbnb link; one line each so a row lines up */
-  .tile__name { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+  .tile__name { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
   .tile__price { margin: calc(-1 * var(--s-3)) 0 0; font-variant-numeric: tabular-nums; }
   .tile__facts { font-size: 16px; line-height: 24px; margin: 0; color: var(--muted); }
   .tile__book { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
@@ -31,18 +24,36 @@
   @media (min-width: 1024px) { .hero.hero--place { --photo: max(min(480px, 53svh), calc(100svh - 300px)); } }
   /* the booking statement is the page's type moment: set large across the wrap */
   #booking .mo-wh__text { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.12; max-width: 1100px; }
-  /* the districts are the panel's content: ink, the district in 500, the map link at the right */
-  .visit__districts > li > :first-child { color: var(--ink); }
-  .visit__district { font-weight: 500; }
-  .visit .t-label + .visit__rows { margin-top: calc(-1 * var(--s-2)); }
-  /* the brand kit's logos (brand board page 4): the mark-and-wordmark lockup in the nav, the primary logo in the footer */
-  .nav__logo .logo-lockup { height: 32px; width: auto; }
-  .nav__logo .logo-primary { height: 88px; width: auto; }
-  @media (max-width: 639px) { .nav__logo .logo-lockup { height: 28px; } .nav__logo .logo-primary { height: 72px; } }
+  /* the destinations, as the brand board lists them: the gold line icon, the name, the place, the map link */
+  .destinations > li { min-height: 56px; }
+  .destinations > li > :first-child { color: var(--ink); }
+  .destination { display: flex; align-items: center; gap: var(--s-4); }
+  .destination svg { flex: none; color: var(--gold); }
+  .destination > span { display: grid; }
+  .destination__name { font: 400 20px/26px var(--font-display); }
+  .destination__where { color: var(--muted); font-size: 14px; line-height: 20px; }
+  /* the Amihan logo: the emblem and wordmark lockup in the nav, the full logo in cream on the green footer band */
+  .nav__logo .logo-lockup { height: 40px; width: auto; }
+  .nav__logo .logo-primary { height: 120px; width: auto; }
+  @media (max-width: 639px) { .nav__logo .logo-lockup { height: 32px; } .nav__logo .logo-primary { height: 96px; } }
+  /* the resort, composition tall-small: a tall photograph at the left line; the words and a small square photograph
+     on the right, its foot level with the tall one's */
+  #resort .resort { align-items: stretch; }
+  #resort .resort__tall { margin: 0; overflow: clip; width: 100%; height: min(735px, calc(100svh - var(--padt) - var(--padb) - var(--bar))); }
+  #resort .resort__tall > img, #resort .resort__small > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  #resort .resort__text { display: flex; flex-direction: column; gap: var(--s-5); }
+  #resort .resort__small { margin: auto 0 0 auto; width: min(282px, 60%); aspect-ratio: 1; overflow: clip; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #resort .resort__small { width: 100%; aspect-ratio: 4 / 3; } }
+  @media (max-width: 639px) { .destinations > li { min-height: 52px; } .destination__name { font-size: 18px; line-height: 24px; } }
+  @media (max-width: 1023px) {
+    #resort .resort { display: flex; flex-direction: column; gap: var(--s-6); }
+    #resort .resort__tall { aspect-ratio: 16 / 9; width: 100%; height: auto; }
+    #resort .resort__small { display: none; }
+  }
   /* the six condos as two trios: one trio a screen from 1024 (.g2), both trios on one tablet screen, a list of
      three a screen on a phone (.g2m) */
-  #homes .homes__trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
-  #homes .homes__trio > .tile { grid-column: auto; }
+  #residences .homes__trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
+  #residences .homes__trio > .tile { grid-column: auto; }
   .condo { transition: transform 300ms var(--ease, ease); }
   .condo .tile__media > img { transition: transform 600ms var(--ease, ease); }
   @media (hover: hover) and (pointer: fine) {
@@ -52,22 +63,20 @@
   .tile__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); min-height: 44px; }
   .tile__details { background: none; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--action); cursor: pointer; min-height: 44px; }
   @media (min-width: 640px) and (max-width: 1023px) {
-    #homes { --h: 1; }
-    #homes > .wrap { display: flex; flex-direction: column; row-gap: var(--s-5); }
-    #homes .tile__media { --tile-ratio: 2 / 1; }
+    #residences { --h: 1; }
+    #residences > .wrap { display: flex; flex-direction: column; row-gap: var(--s-5); }
+    #residences .tile__media { --tile-ratio: 2 / 1; }
     #visit .pl-photo > img { aspect-ratio: 2 / 1; object-fit: cover; }
-    #cities .cities__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #cities .cities__pair > .cities__photo { grid-column: auto; aspect-ratio: 3 / 5; }
   }
   @media (max-width: 639px) {
-    #homes .homes__trio { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
-    #homes .homes__trio > .tile { grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); }
-    #homes .tile__book .ic { display: none; }
-    #homes .tile__media { --tile-ratio: 4 / 5; grid-column: 1; grid-row: 1 / span 4; }
-    #homes .tile > :not(.tile__media) { grid-column: 2; }
-    #homes .tile__name { font-size: 18px; }
-    #homes .tile__price { margin: 0; }
-    #homes .tile__actions { column-gap: var(--s-4); flex-wrap: nowrap; min-height: 0; }
+    #residences .homes__trio { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3); }
+    #residences .homes__trio > .tile { grid-template-columns: 144px minmax(0, 1fr); column-gap: var(--s-4); row-gap: var(--s-1); }
+    #residences .tile__book .ic { display: none; }
+    #residences .tile__media { --tile-ratio: 4 / 5; grid-column: 1; grid-row: 1 / span 4; }
+    #residences .tile > :not(.tile__media) { grid-column: 2; }
+    #residences .tile__name { font-size: 18px; }
+    #residences .tile__price { margin: 0; }
+    #residences .tile__actions { column-gap: var(--s-4); flex-wrap: nowrap; min-height: 0; }
     /* the whole card opens its details drawer; "See details" stays the button's name, the Airbnb link sits above it */
     .condo { position: relative; }
     .condo .tile__details { position: static; font-size: 0; line-height: 0; min-height: 0; }
@@ -76,12 +85,6 @@
     #visit .pl-photo > img { aspect-ratio: 3 / 1; max-height: none; flex: none; object-fit: cover; }
     #visit .visit__rows > li { flex-direction: row; align-items: center; justify-content: space-between; } #visit .visit__rows > li > :last-child { text-align: right; }
   }
-
-/* city and beach: the head, then two photographs on span-6 at one ratio (place composition "pair") */
-#cities .cities__pair { align-items: start; }
-#cities .cities__photo { margin: 0; overflow: clip; aspect-ratio: 4 / 3; }
-#cities .cities__photo > img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
-@media (max-width: 639px) { #cities .cities__photo { aspect-ratio: 16 / 9; } }
 
 /* condo details: a centred dialog from 640 (Radix), a bottom drawer on a phone (Vaul); the kit's tokens */
 .details__overlay { position: fixed; inset: 0; z-index: 60; background: rgb(30 28 28 / .5); }
@@ -138,7 +141,7 @@
 
 /* photographs: a 1px inset outline in pure black at 10% keeps a light photo's edge on the ivory ground
    (white at 10% on the navy band); the full-bleed hero needs none */
-.tile__media > img, .cities__photo > img, .details__media > img, .pl-photo > img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.tile__media > img, .resort__tall > img, .resort__small > img, .details__media > img, .pl-photo > img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
 .ground-brand .close__media img { outline: 1px solid oklch(1 0 0 / 0.1); outline-offset: -1px; }
 
 /* the condo card is the tap target on a phone: it answers the press, without the grey tap flash */
@@ -147,3 +150,8 @@
   .condo { transition-property: transform, scale; transition-duration: 300ms, 150ms; transition-timing-function: var(--ease, ease), ease-out; }
   .condo:has(.tile__details:active) { scale: 0.98; }
 }
+
+/* text that only reads aloud or without the stylesheet: the comma between a destination and its place */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* the resort's tall photograph runs square on a phone, so the section holds its screen */
+@media (max-width: 639px) { #resort .resort__tall { aspect-ratio: 1; } }

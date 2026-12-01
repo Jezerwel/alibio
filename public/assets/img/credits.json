@@ -577,6 +577,50 @@
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:View_from_Grand_Hyatt_Manila_overlooking_Bonifacio_Global_City_and_Makati_skylines_at_sunset.jpg",
       "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f167857107.webp",
+      "files": [
+        "photo-f167857107-500.webp",
+        "photo-f167857107-960.webp",
+        "photo-f167857107.webp"
+      ],
+      "id": "f167857107",
+      "alt": "Beach near Nauhon, Antique",
+      "by": "Paradise Chronicle",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Beach_near_Nauhon,_Antique.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f89903251-960.webp",
+      "files": [
+        "photo-f89903251-500.webp",
+        "photo-f89903251-960.webp"
+      ],
+      "id": "f89903251",
+      "alt": "Bright day at Culasi, Antique",
+      "by": "Kheon05",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Bright_day_at_Culasi,_Antique.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f155558653.webp",
+      "files": [
+        "photo-f155558653-500.webp",
+        "photo-f155558653-960.webp",
+        "photo-f155558653.webp"
+      ],
+      "id": "f155558653",
+      "alt": "Bed in a room of the Dream Square Resort, Bangladesh",
+      "by": "Kryesmin",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Bed_in_a_room_of_the_Dream_Square_Resort,_Bangladesh.jpg",
+      "source": "Wikimedia Commons"
     }
   ]
 }
