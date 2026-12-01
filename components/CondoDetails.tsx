@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
 import {
   IconAirConditioning, IconBeach, IconBed, IconDesk, IconParking, IconPool, IconRulerMeasure, IconToolsKitchen2,
   IconCoffee, IconUsers, IconWashMachine, IconWifi, IconX,
 } from '@tabler/icons-react';
-import { amenityLabel, peso, site, srcSet, type Amenity, type Property } from '@/lib/site';
+import { amenityLabel, peso, photosOf, site, type Amenity, type Property } from '@/lib/site';
+import { Gallery } from './Gallery';
 import { withBase } from '@/lib/site';
 
 type IconProps = { size?: number; stroke?: number; 'aria-hidden'?: boolean };
@@ -29,7 +31,7 @@ function usePhone() {
   return phone;
 }
 
-function Body({ condo, title, close }: { condo: Property; title: ReactNode; close: ReactNode }) {
+function Body({ condo, title, close, photoName }: { condo: Property; title: ReactNode; close: ReactNode; photoName?: string }) {
   const facts = [
     { Icon: IconBed, text: condo.layout },
     ...(condo.areaM2 ? [{ Icon: IconRulerMeasure, text: `${condo.areaM2} m²` }] : []),
@@ -37,10 +39,9 @@ function Body({ condo, title, close }: { condo: Property; title: ReactNode; clos
   ];
   return (
     <div className="details__body">
-      <div className="details__media">
-        <img src={withBase(`/assets/img/photo-${condo.photo.id}-960.webp`)} srcSet={srcSet(condo.photo)}
-          sizes="(max-width: 639px) 100vw, 560px" width={condo.photo.width} height={condo.photo.height}
-          alt={condo.photo.alt} data-source="stand-in" data-subject={condo.name} />
+      <div className="details__media" data-vaul-no-drag="">
+        <Gallery photos={photosOf(condo)} label={`Photographs of ${condo.name}`}
+          sizes="(max-width: 639px) 100vw, 480px" firstName={photoName} />
       </div>
       <div className="details__text">
         <div className="details__head">
@@ -75,9 +76,33 @@ function Body({ condo, title, close }: { condo: Property; title: ReactNode; clos
   );
 }
 
-/** "See details" on a property: its facts, amenities and its Airbnb button, in a dialog or a drawer */
-export function CondoDetails({ condo, children }: { condo: Property; children: ReactNode }) {
+/** a photograph on the page that the dialog's photograph grows out of and shrinks back into */
+export type Morph = { name: string; from: () => HTMLElement | null };
+
+type TransitionDoc = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+
+/** "See details" on a property: its facts, amenities and its Airbnb button, in a dialog or a drawer.
+ *  With `morph`, the dialog opens and closes as a view transition from that photograph (desktop only). */
+export function CondoDetails({ condo, children, morph }: { condo: Property; children: ReactNode; morph?: Morph }) {
   const phone = usePhone();
+  const [open, setOpen] = useState(false);
+  const [morphing, setMorphing] = useState(false);
+
+  const change = (next: boolean) => {
+    const doc = document as TransitionDoc;
+    const source = morph?.from();
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!morph || !source || !doc.startViewTransition || calm) { setOpen(next); return; }
+    // only one element may carry the name in each state: the page photo when closed, the dialog photo when open
+    if (next) source.style.viewTransitionName = morph.name;
+    const t = doc.startViewTransition(() => flushSync(() => {
+      if (next) source.style.viewTransitionName = '';
+      else source.style.viewTransitionName = morph.name;
+      setMorphing(true);
+      setOpen(next);
+    }));
+    t.finished.finally(() => { source.style.viewTransitionName = ''; setMorphing(false); });
+  };
   const label = `See details of ${condo.name} in ${condo.location}`;
   const Trigger = (
     <button type="button" className="link tile__details" aria-label={label}>{children}</button>
@@ -103,13 +128,14 @@ export function CondoDetails({ condo, children }: { condo: Property; children: R
   }
 
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={change}>
       <Dialog.Trigger asChild>{Trigger}</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="details__overlay details__overlay--dialog" />
-        <Dialog.Content className="details details--dialog" aria-describedby={undefined}>
+        <Dialog.Content className="details details--dialog" aria-describedby={undefined} data-morph={morphing ? '' : undefined}>
           <Body
             condo={condo}
+            photoName={morph && open ? morph.name : undefined}
             title={<Dialog.Title className="details__title">{condo.name}</Dialog.Title>}
             close={<Dialog.Close className="details__close" aria-label="Close"><IconX size={20} stroke={1.5} aria-hidden /></Dialog.Close>}
           />

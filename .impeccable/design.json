@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:00:00Z",
+  "title": "Design System: Amihan Group of Properties",
+  "extensions": {
+    "colorMeta": {
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "oklch(95.1% 0.013 82.4)", "tonalRamp": ["oklch(15% 0.006 82.4)", "oklch(26% 0.008 82.4)", "oklch(37% 0.010 82.4)", "oklch(48% 0.012 82.4)", "oklch(60% 0.012 82.4)", "oklch(72% 0.010 82.4)", "oklch(84% 0.008 82.4)", "oklch(95% 0.006 82.4)"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "oklch(90.9% 0.021 81.8)", "tonalRamp": ["oklch(15% 0.010 81.8)", "oklch(26% 0.013 81.8)", "oklch(37% 0.016 81.8)", "oklch(48% 0.019 81.8)", "oklch(60% 0.019 81.8)", "oklch(72% 0.016 81.8)", "oklch(84% 0.013 81.8)", "oklch(95% 0.010 81.8)"] },
+      "ink": { "role": "neutral", "displayName": "Register Ink", "canonical": "oklch(25.6% 0.019 160.8)", "tonalRamp": ["oklch(15% 0.009 160.8)", "oklch(26% 0.012 160.8)", "oklch(37% 0.015 160.8)", "oklch(48% 0.017 160.8)", "oklch(60% 0.018 160.8)", "oklch(72% 0.015 160.8)", "oklch(84% 0.012 160.8)", "oklch(95% 0.009 160.8)"] },
+      "muted": { "role": "neutral", "displayName": "Sage Muted", "canonical": "oklch(48.1% 0.014 145.4)", "tonalRamp": ["oklch(15% 0.007 145.4)", "oklch(26% 0.009 145.4)", "oklch(37% 0.011 145.4)", "oklch(48% 0.013 145.4)", "oklch(60% 0.013 145.4)", "oklch(72% 0.011 145.4)", "oklch(84% 0.009 145.4)", "oklch(95% 0.007 145.4)"] },
+      "green": { "role": "primary", "displayName": "Forest Green", "canonical": "oklch(32.1% 0.044 159.2)", "tonalRamp": ["oklch(15% 0.021 159.2)", "oklch(26% 0.028 159.2)", "oklch(37% 0.034 159.2)", "oklch(48% 0.040 159.2)", "oklch(60% 0.041 159.2)", "oklch(72% 0.034 159.2)", "oklch(84% 0.028 159.2)", "oklch(95% 0.021 159.2)"] },
+      "gold": { "role": "secondary", "displayName": "Brushed Gold", "canonical": "oklch(54.5% 0.084 79.4)", "tonalRamp": ["oklch(15% 0.041 79.4)", "oklch(26% 0.053 79.4)", "oklch(37% 0.065 79.4)", "oklch(48% 0.077 79.4)", "oklch(60% 0.079 79.4)", "oklch(72% 0.066 79.4)", "oklch(84% 0.053 79.4)", "oklch(95% 0.041 79.4)"] },
+      "gold-light": { "role": "secondary", "displayName": "Light Gold", "canonical": "oklch(79.6% 0.090 83.9)", "tonalRamp": ["oklch(15% 0.044 83.9)", "oklch(26% 0.057 83.9)", "oklch(37% 0.069 83.9)", "oklch(48% 0.082 83.9)", "oklch(60% 0.084 83.9)", "oklch(72% 0.071 83.9)", "oklch(84% 0.057 83.9)", "oklch(95% 0.044 83.9)"] },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "color-mix(in oklab, #1b2620 16%, transparent)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The booking statement on the green field." },
+      "name": { "displayName": "Name", "purpose": "Each place name in the register; the largest recurring type." },
+      "headline": { "displayName": "Headline", "purpose": "The page h1 over the wind field." },
+      "title": { "displayName": "Title", "purpose": "Island group headings in green; details title, frame caption name, footer tagline." },
+      "price": { "displayName": "Price", "purpose": "Price a night in Gloock (Albert Sans has no peso sign), tabular figures." },
+      "body": { "displayName": "Body", "purpose": "Running text and actions; 18px in the booking field." },
+      "body-small": { "displayName": "Body small", "purpose": "Facts lines, captions, phone nav." },
+      "label": { "displayName": "Label", "purpose": "The amenities list label in the details dialog, sentence case." }
+    },
+    "shadows": [
+      { "name": "dialog-lift", "value": "0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px oklch(0 0 0 / 0.12), 0 24px 64px oklch(0 0 0 / 0.18)", "purpose": "The centred details dialog, over a 50% dark overlay." },
+      { "name": "control-lift", "value": "0 1px 2px oklch(0 0 0 / 0.12), 0 4px 12px oklch(0 0 0 / 0.16)", "purpose": "Round gallery buttons over photographs." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Frame wipe, name color, mark scale, phone band, view-transition morph." },
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Details dialog rise." },
+      { "name": "frame-wipe", "value": "clip-path 700ms ease-out; img scale 1.06 to 1 over 1200ms", "purpose": "The active photograph wipes up in the frame." },
+      { "name": "reading-line", "value": "name color 450ms ease-out; mark opacity 400ms, scale 1.15 over 500ms", "purpose": "The row at 42% of the viewport becomes active." },
+      { "name": "photo-morph", "value": "view transition place-photo, 520ms ease-out", "purpose": "The frame or row photograph grows into the dialog's first gallery photo." },
+      { "name": "dialog-rise", "value": "250ms in from scale 0.96, 150ms out; opacity only under reduced motion", "purpose": "Details dialog open and close without a morph." },
+      { "name": "press", "value": "scale 0.94-0.96, 150ms ease-out", "purpose": "Close and gallery buttons on press." },
+      { "name": "amihan-wind", "value": "canvas streamlines, about 1px per frame, NE to SW; settled still frame under reduced motion", "purpose": "The one ambient field behind the intro and the booking field." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 639px" },
+      { "name": "tablet", "value": "640px" },
+      { "name": "desktop", "value": "1024px" },
+      { "name": "wide", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Book on Airbnb",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled button, inside the details dialog and drawer: the final hand-off to Airbnb.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span class=\"ds-btn-primary__ic\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#e0565b\" stroke-width=\"2\"><path d=\"M12 17c-2-2.5-3-4.3-3-5.5a3 3 0 0 1 6 0c0 1.2-1 3-3 5.5Zm0 0c3 3.5 7 3.5 7 0 0-1.5-3-8-5.3-11.7a2 2 0 0 0-3.4 0C8 9 5 15.5 5 17c0 3.5 4 3.5 7 0Z\"/></svg></span>Book on Airbnb<svg class=\"ds-btn-primary__arrow\" viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 8px; background: #1e3a2b; color: #f3eee5; font: 500 16px/1 'Albert Sans', system-ui, sans-serif; text-decoration: none; transition: background-color 200ms ease; } .ds-btn-primary__ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #f3eee5; } .ds-btn-primary__arrow { transition: transform 200ms ease; } .ds-btn-primary:hover { background: color-mix(in oklab, #1e3a2b 86%, #1b2620); } .ds-btn-primary:hover .ds-btn-primary__arrow { transform: translateX(3px); } .ds-btn-primary:focus-visible { outline: 2px solid #1e3a2b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text actions",
+      "kind": "custom",
+      "refersTo": "link-action",
+      "description": "The register's actions: See details in green, Airbnb in ink, underlined.",
+      "html": "<div class=\"ds-actions\"><button class=\"ds-link-action\" type=\"button\">See details</button><a class=\"ds-link-book\" href=\"#\">Airbnb</a></div>",
+      "css": ".ds-actions { display: flex; gap: 24px; font: 600 16px/1.6 'Albert Sans', system-ui, sans-serif; } .ds-link-action, .ds-link-book { min-height: 40px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; transition: text-decoration-color 200ms ease; } .ds-link-action { color: #1e3a2b; text-decoration-color: color-mix(in oklab, #1e3a2b 35%, transparent); } .ds-link-book { color: #1b2620; text-decoration-color: color-mix(in oklab, #1b2620 16%, transparent); } .ds-link-action:hover, .ds-link-book:hover { text-decoration-color: currentColor; } .ds-link-action:focus-visible, .ds-link-book:focus-visible { outline: 2px solid #1e3a2b; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Register row",
+      "kind": "custom",
+      "refersTo": "register-row-name-active",
+      "description": "The signature: gold mark, a large Gloock name with its place in gold, facts, price a night; the active row is green.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\" data-active><svg class=\"ds-row__mark\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><path d=\"M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01\"/></svg><div><h3 class=\"ds-row__name\">SMDC Residence <span>Pampanga</span></h3><p class=\"ds-row__meta\">1 bedroom, 35 m², up to 3 guests</p></div><p class=\"ds-row__price\"><span>₱2,600</span><span>a night</span></p></li><li class=\"ds-row\"><svg class=\"ds-row__mark\" viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><path d=\"M3 21h18M5 21V7l8-4v18M19 21V11l-6-4\"/></svg><div><h3 class=\"ds-row__name\">SMDC Residence <span>Quezon City</span></h3><p class=\"ds-row__meta\">Studio, 24 m², up to 2 guests</p></div><p class=\"ds-row__price\"><span>₱2,400</span><span>a night</span></p></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; background: #f3eee5; color: #1b2620; font: 400 16px/1.6 'Albert Sans', system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; padding: 18px 0 14px; border-top: 1px solid color-mix(in oklab, #1b2620 16%, transparent); } .ds-row__mark { align-self: center; color: #8a6a32; opacity: 0.45; transition: opacity 400ms ease, scale 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row[data-active] .ds-row__mark { opacity: 1; scale: 1.15; } .ds-row__name { margin: 0; font: 400 44px/1.05 Gloock, Georgia, serif; text-wrap: balance; color: color-mix(in oklab, #1b2620 58%, #f3eee5); transition: color 450ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row[data-active] .ds-row__name { color: #1e3a2b; } .ds-row__name span { font-size: 0.5em; color: #8a6a32; white-space: nowrap; } .ds-row__meta { margin: 6px 0 0; color: #596059; font-size: 15px; } .ds-row__price { display: grid; justify-items: end; margin: 0; line-height: 1.2; font-variant-numeric: tabular-nums; } .ds-row__price span:first-child { font: 400 24px/1.2 Gloock, Georgia, serif; } .ds-row__price span:last-child { color: #596059; font-size: 14px; } .ds-row:hover .ds-row__name { color: #1e3a2b; }"
+    },
+    {
+      "name": "Island group heading",
+      "kind": "custom",
+      "refersTo": "group-heading",
+      "description": "A green Gloock title under a 2px green rule, opening each island group.",
+      "html": "<h2 class=\"ds-group\">Luzon</h2>",
+      "css": ".ds-group { margin: 0; padding: 16px 0 6px; border-top: 2px solid #1e3a2b; color: #1e3a2b; font: 400 32px/1.15 Gloock, Georgia, serif; background: #f3eee5; }"
+    },
+    {
+      "name": "Photo frame",
+      "kind": "card",
+      "refersTo": "photo-frame",
+      "description": "The 4:5 frame beside the register on desktop, with the caption under it.",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-frame__photo\"></div><figcaption><p class=\"ds-frame__name\">SMDC Residence</p><p class=\"ds-frame__where\">Pampanga, ₱2,600 a night</p><p>A one-bedroom with a separate living room and balcony.</p></figcaption></figure>",
+      "css": ".ds-frame { margin: 0; width: 240px; color: #596059; font: 400 15px/1.6 'Albert Sans', system-ui, sans-serif; } .ds-frame__photo { aspect-ratio: 4 / 5; border-radius: 4px; background: linear-gradient(160deg, #e8e0d2, #c9bba3); outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; } .ds-frame figcaption { margin-top: 16px; } .ds-frame p { margin: 0; } .ds-frame__name { font: 400 22px/1.2 Gloock, Georgia, serif; color: #1b2620; } .ds-frame__where { color: #1b2620; margin-bottom: 4px; }"
+    },
+    {
+      "name": "Booking field",
+      "kind": "custom",
+      "refersTo": "booking-field",
+      "description": "The one deep green field: display statement, cream text, check-in and check-out.",
+      "html": "<section class=\"ds-booking\"><h2>Booked and paid on Airbnb</h2><div><p>You book, pay and message the host on Airbnb.</p><dl><div><dt>Check-in</dt><dd>From 14:00</dd></div><div><dt>Check-out</dt><dd>By 11:00</dd></div></dl></div></section>",
+      "css": ".ds-booking { display: grid; grid-template-columns: 7fr 5fr; gap: 32px 64px; align-items: end; padding: 56px 40px; background: #1e3a2b; color: #f3eee5; font: 400 18px/1.6 'Albert Sans', system-ui, sans-serif; } .ds-booking h2 { margin: 0; font: 400 48px/1.06 Gloock, Georgia, serif; max-width: 14ch; } .ds-booking p { margin: 0 0 28px; color: color-mix(in oklab, #f3eee5 85%, #1e3a2b); } .ds-booking dl { display: flex; gap: 48px; margin: 0; } .ds-booking dt { font-size: 14px; } .ds-booking dd { margin: 0; font-weight: 600; }"
+    },
+    {
+      "name": "Gallery controls",
+      "kind": "button",
+      "refersTo": "gallery-button",
+      "description": "Pill counter and round previous and next buttons over the dialog's photographs.",
+      "html": "<div class=\"ds-gallery\"><p class=\"ds-gallery__count\">2 / 3</p><div class=\"ds-gallery__btns\"><button class=\"ds-gallery__btn\" type=\"button\" aria-label=\"Previous photograph\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 6-6 6 6 6\"/></svg></button><button class=\"ds-gallery__btn\" type=\"button\" aria-label=\"Next photograph\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div></div>",
+      "css": ".ds-gallery { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: linear-gradient(160deg, #8a7a62, #4a4236); } .ds-gallery__count { margin: 0; padding: 4px 12px; border-radius: 999px; background: color-mix(in oklab, #f3eee5 92%, transparent); color: #1b2620; font: 500 14px/1.4 'Albert Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-gallery__btns { display: flex; gap: 8px; } .ds-gallery__btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f3eee5; color: #1b2620; cursor: pointer; box-shadow: 0 1px 2px oklch(0 0 0 / 0.12), 0 4px 12px oklch(0 0 0 / 0.16); transition: background-color 150ms ease-out, scale 150ms ease-out; } .ds-gallery__btn:hover { background: #fff; } .ds-gallery__btn:active { scale: 0.94; } .ds-gallery__btn:focus-visible { outline: 2px solid #1e3a2b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Top bar",
+      "kind": "nav",
+      "refersTo": "link-book",
+      "description": "Sticky translucent cream bar: lockup left, island anchors and Booking right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav__logo\">Amihan</span><div class=\"ds-nav__links\"><a href=\"#\">Luzon</a><a href=\"#\">Visayas</a><a href=\"#\">Mindanao</a><a href=\"#\">Booking</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 24px; background: color-mix(in oklab, #f3eee5 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in oklab, #1b2620 16%, transparent); color: #1b2620; font: 500 16px/1.6 'Albert Sans', system-ui, sans-serif; } .ds-nav__logo { font: 400 22px/1 Gloock, Georgia, serif; color: #1e3a2b; } .ds-nav__links { display: flex; gap: 28px; } .ds-nav__links a { padding-block: 12px; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 200ms ease; } .ds-nav__links a:hover { text-decoration-color: currentColor; } .ds-nav__links a:focus-visible { outline: 2px solid #1e3a2b; outline-offset: 3px; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Register in the Wind",
+    "overview": "The seven place names are the page. They are set large in Gloock, as an index read north to south by island group, on a warm cream ground. Brushed gold is line work: the destination marks, the place names at half size, and the amihan, the north-east monsoon, drawn as faint gold streamlines drifting from the top right to the bottom left behind the title and across the one deep green field. Photographs are framed, never full bleed; one stands beside the register and changes with the row at the reading line.\n\nThe density is that of a printed guest register: generous type, thin rules, few colors, no boxes. Facts a guest compares (place, type, size, guests, price a night) sit directly under each name, in Albert Sans at text size. The system is flat and light only; depth comes from tone (cream, paper, green) and from the one dialog that floats over the page.\n\nMotion follows one grammar: one slow ambient field (the wind), one scroll-linked emphasis (the reading line), one morph (the photograph growing into the details dialog). All three settle to a still, complete state under reduced motion.",
+    "keyCharacteristics": [
+      "Large serif place names as the primary visual element, not photographs or cards.",
+      "Cream ground, ink text, deep green for the active name, rules and the booking field, gold for line work only.",
+      "Thin rules (1px line, 2px green above each island group) instead of containers.",
+      "One deep green field per page, carrying the booking hand-off.",
+      "Photographs framed at 4px radius with a 1px inset edge, labelled stand-ins.",
+      "Text links with underlines as the page's actions; one filled button, inside the details dialog."
+    ],
+    "rules": [
+      { "name": "The One Green Field Rule", "body": "Forest green fills one band per page, the booking field. Everywhere else it is ink for the row in hand, the group rules and the actions.", "section": "colors" },
+      { "name": "The Gold Is Line Rule", "body": "Gold is drawn, never filled: marks, streamlines, the short place name. No gold buttons, backgrounds or badges.", "section": "colors" },
+      { "name": "The Seven Names Rule", "body": "The place names are the largest recurring type on the page. Nothing in the register competes with them: no photo hero, no card titles.", "section": "typography" },
+      { "name": "The Peso in Gloock Rule", "body": "Prices and the ₱ sign are set in Gloock, because Albert Sans has no peso glyph. Figures are tabular.", "section": "typography" },
+      { "name": "The Upright Rule", "body": "Every face is upright and tracked at 0 or wider. Emphasis comes from Gloock, weight 500–600 or green, never italics.", "section": "typography" },
+      { "name": "The Flat Page Rule", "body": "Nothing that sits in the page flow carries a shadow. Only the dialog and controls laid over a photograph lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do let the place names lead: Gloock 400 at up to 56px, one name per row, read north to south by island group.",
+      "Do keep one active row at a time, green with its mark lit, and rest the others at ink 58% into cream.",
+      "Do set prices in Gloock with tabular figures, written as ₱2,400, followed by \"a night\".",
+      "Do let each row lead with its own large photograph below 1024px instead of a shared frame.",
+      "Do frame every photograph at 4px with the 1px inset black 10% outline, and keep it marked as a stand-in.",
+      "Do use underlined text links for page actions and keep the single filled green button for the final \"Book on Airbnb\".",
+      "Do give every motion a still, complete state under reduced motion."
+    ],
+    "donts": [
+      "Don't fill anything with gold; gold is line work only.",
+      "Don't add a second green field, or shadows to anything in the page flow.",
+      "Don't use italics, negative letter-spacing, uppercase labels or label lines above headings.",
+      "Don't show ratings, review counts, testimonials or Airbnb badges; none exist.",
+      "Don't use the retired Alibio system (design-system/tokens.json, components.css), its EB Garamond and Jost pairing or its blue action color."
+    ]
+  }
+}

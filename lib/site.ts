@@ -40,6 +40,8 @@ export type Property = {
   amenities: readonly Amenity[];
   airbnbUrl: string;
   photo: Photo;
+  /** more photographs for the details gallery, after `photo` */
+  gallery?: readonly Photo[];
 };
 
 export const site = {
@@ -54,6 +56,18 @@ export const site = {
 
 const img = (id: string, alt: string, width: number, height: number, full = 1280): Photo => ({ id, alt, width, height, widths: [320, 500, 960], full });
 
+// the surroundings: stand-ins for the gallery until each place's own photographs arrive
+const antiqueBeach: Photo = { id: 'f167857107', alt: "A long pebble beach under a blue sky on the west coast of Antique, trees at the water's edge", width: 1280, height: 853, widths: [500, 960], full: 1280 };
+const culasiShore: Photo = { id: 'f89903251', alt: 'Outrigger boats on a dark sand shore in Antique, an island on the horizon', width: 960, height: 748, widths: [500, 960] };
+const iloiloPark: Photo = { id: 'f160639492', alt: 'Condominium towers along a street in Iloilo Business Park', width: 960, height: 720, widths: [500, 960] };
+const manilaSunset: Photo = { id: 'f89561115', alt: 'The towers of Bonifacio Global City and Makati at sunset', width: 1280, height: 732, widths: [500, 960], full: 1280 };
+const whiteBeach: Photo = { id: 'f64558458', alt: 'Palm trees on White Beach, Boracay, with sun loungers and the turquoise sea', width: 1280, height: 960, widths: [500, 960], full: 1280 };
+const seaViewBedroom: Photo = { id: 'f194508631', alt: 'A bedroom with a made double bed and a glass wall open to the sea', width: 1920, height: 1440, widths: [500, 960, 1280], full: 1920 };
+const davaoSkyline: Photo = { id: 'f148634125', alt: 'High-rise towers of Davao City against green hills under a clear sky', width: 1280, height: 960, widths: [500, 960], full: 1280 };
+
+/** every photograph of a place, the main one first */
+export const photosOf = (p: { photo: Photo; gallery?: readonly Photo[] }): readonly Photo[] => [p.photo, ...(p.gallery ?? [])];
+
 export const resort: Property = {
   slug: 'sol-del-mar', name: 'Amihan Sol del Mar Resort', kind: 'resort',
   location: 'Antique, Philippines', district: 'Culasi', city: 'Antique', mark: 'resort',
@@ -62,6 +76,7 @@ export const resort: Property = {
   amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
   airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
   photo: img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720),
+  gallery: [antiqueBeach, culasiShore],
 };
 
 export const residences: readonly Property[] = [
@@ -73,6 +88,7 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking', 'washer'],
     airbnbUrl: 'https://www.airbnb.com/s/Iloilo-City--Philippines/homes',
     photo: img('f73183392', 'A kitchen with wood cabinets, a black fridge and a granite island', 960, 657),
+    gallery: [iloiloPark],
   },
   {
     slug: 'smdc-pampanga', name: 'SMDC Residence', kind: 'residence',
@@ -91,6 +107,7 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'workspace', 'washer'],
     airbnbUrl: 'https://www.airbnb.com/s/Quezon-City--Philippines/homes',
     photo: img('f147942740', 'A bright studio with a window wall, plants and a small dining table', 960, 640),
+    gallery: [manilaSunset],
   },
   {
     slug: 'coastal-coast', name: 'Coastal Coast Residence', kind: 'residence',
@@ -100,6 +117,7 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
     airbnbUrl: 'https://www.airbnb.com/s/Boracay--Philippines/homes',
     photo: img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720),
+    gallery: [seaViewBedroom, whiteBeach],
   },
   {
     slug: 'megaworld-naia', name: 'Megaworld Residence', kind: 'residence',
@@ -109,6 +127,7 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking'],
     airbnbUrl: 'https://www.airbnb.com/s/Pasay--Philippines/homes',
     photo: img('f27294315', 'A suite with a dining table for four, an armchair and a bed beyond', 960, 636),
+    gallery: [manilaSunset],
   },
   {
     slug: 'megaworld-davao', name: 'Megaworld Residence', kind: 'residence',
@@ -118,6 +137,7 @@ export const residences: readonly Property[] = [
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
     airbnbUrl: 'https://www.airbnb.com/s/Davao-City--Philippines/homes',
     photo: img('f165047557', 'A dining corner by a floor-to-ceiling window with shelves and four chairs', 960, 720),
+    gallery: [davaoSkyline],
   },
 ];
 

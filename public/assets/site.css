@@ -1,13 +1,16 @@
-/* Amihan Group of Properties, from the client's brand board through start.mjs brand: a warm cream ground, a deep
-   green ink and brand band, brushed gold in the logo and the destination icons. Type: EB Garamond / Jost (the kit
-   pairing nearest the board's classical serif). Display tracking 0: the user's rule ui.bans forbids negative tracking. */
+/* Amihan Group of Properties, from the client's brand board: a warm cream ground, a deep green ink and brand band,
+   brushed gold in the logo and the destination icons. Type: Gloock / Albert Sans, set by the register page
+   (components/variants/RegisterPage.tsx) on :root; see DESIGN.md. Display tracking 0: the user's rule ui.bans forbids
+   negative tracking. */
 :root {
   --p-bg: #f3eee5; --p-surface: #e8e0d2; --p-ink: #1b2620; --p-muted: #596059;
   --p-accent: #1e3a2b; --p-accent-ink: #f3eee5; --p-action: #1e3a2b; --p-action-ink: #f3eee5;
   --p-inv-bg: #1b2620; --p-inv-surface: #28322b; --p-inv-ink: #f3eee5; --p-inv-muted: #999b93;
   --p-inv-accent: #f3eee5; --p-inv-accent-ink: #1b2620; --p-inv-action: #f3eee5; --p-inv-action-ink: #1b2620;
-  --font-display: "EB Garamond", Georgia, serif;
-  --font-text: "Jost", system-ui, sans-serif;
+  /* the register's faces (next/font, set on :root by components/variants/RegisterPage.tsx), so the details dialog and
+     drawer, which render in a portal outside the page, use them too */
+  --font-display: var(--v2-display, Georgia, serif);
+  --font-text: var(--v2-text, system-ui, sans-serif);
   --display-weight: 400;
   --display-tracking: 0;
   --gold: #8a6a32;   /* the destination icons: 4.3:1 on the cream */
@@ -93,10 +96,31 @@
 .details--dialog { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(960px, calc(100vw - 48px)); max-height: calc(100svh - 48px); border-radius: 2px;
   border: 1px solid transparent; box-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px oklch(0 0 0 / 0.12), 0 24px 64px oklch(0 0 0 / 0.18); }
 .details--drawer { left: 0; right: 0; bottom: 0; max-height: 92svh; border-radius: 12px 12px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+/* Vaul paints a 200%-tall ::after under the drawer for drag overscroll; in a drawer that scrolls it becomes empty
+   scrollable space under the content, so it goes */
+.details--drawer::after { content: none !important; display: none !important; }
 .details__grip { width: 40px; height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--p-ink) 25%, transparent); margin: 12px auto 0; }
 .details__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.details__media { margin: 0; min-height: 100%; }
-.details__media > img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+.details__media { margin: 0; min-height: 100%; position: relative; }
+
+/* the gallery in the details (Embla Carousel, components/Gallery.tsx): the slides, a counter and two buttons over the photographs' foot */
+.gallery { position: absolute; inset: 0; }
+.gallery__viewport { height: 100%; overflow: hidden; outline: none; cursor: grab; }
+.gallery__viewport:active { cursor: grabbing; }
+.gallery__viewport:focus-visible { outline: 2px solid var(--p-action); outline-offset: -4px; }
+.gallery__track { display: flex; height: 100%; touch-action: pan-y pinch-zoom; }
+.gallery__slide { flex: 0 0 100%; min-width: 0; margin: 0; }
+.gallery__slide > img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+.gallery__bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.gallery__count { margin: 0; padding: 4px 12px; border-radius: 999px; background: color-mix(in oklab, var(--p-bg) 92%, transparent);
+  color: var(--p-ink); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.gallery__buttons { display: flex; gap: 8px; }
+.gallery__btn { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--p-bg); color: var(--p-ink); box-shadow: 0 1px 2px oklch(0 0 0 / 0.12), 0 4px 12px oklch(0 0 0 / 0.16);
+  -webkit-tap-highlight-color: transparent; transition: background-color 150ms ease-out, scale 150ms ease-out, opacity 200ms ease; }
+@media (hover: hover) { .gallery__btn:hover:not([aria-disabled="true"]) { background: #fff; } }
+.gallery__btn:active:not([aria-disabled="true"]) { scale: 0.94; }
+.gallery__btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .details__text { padding: var(--s-7); display: grid; gap: var(--s-4); align-content: start; }
 .details__head { display: flex; align-items: start; justify-content: space-between; gap: var(--s-4); }
 .details__title { margin: 0; font: var(--display-weight) 32px/40px var(--font-display); letter-spacing: var(--display-tracking); }
@@ -141,7 +165,7 @@
 
 /* photographs: a 1px inset outline in pure black at 10% keeps a light photo's edge on the ivory ground
    (white at 10% on the navy band); the full-bleed hero needs none */
-.tile__media > img, .resort__tall > img, .resort__small > img, .details__media > img, .pl-photo > img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.tile__media > img, .resort__tall > img, .resort__small > img, .gallery__slide > img, .pl-photo > img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
 .ground-brand .close__media img { outline: 1px solid oklch(1 0 0 / 0.1); outline-offset: -1px; }
 
 /* the condo card is the tap target on a phone: it answers the press, without the grey tap flash */

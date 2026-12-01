@@ -39,12 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-type="place" data-radius="soft" data-buttons="arrow" data-motion="" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..600&family=Jost:wght@400..600&display=swap"
-        />
         {/* the kit's stylesheets as plain files from public/assets, in the kit's order, then the page's own */}
         <link rel="stylesheet" href={withBase("/assets/system.css")} />
         <link rel="stylesheet" href={withBase("/assets/ui/cards.css")} />
