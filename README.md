@@ -4,7 +4,7 @@ Website for Amihan Group of Properties: a beach resort and six condo residences 
 
 Built with Next.js 16 as a static export: `next build` writes the whole site to `out/`, ready for any static host.
 
-Live at https://jezerwel.github.io/alibio/. Every push to `main` builds and publishes it through GitHub Pages (`.github/workflows/deploy.yml`, base path `/alibio`).
+Live at https://amihan-properties.vercel.app/. Vercel builds and publishes every push to `main` through its GitHub integration.
 
 ## Run it
 

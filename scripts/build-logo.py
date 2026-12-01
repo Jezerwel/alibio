@@ -133,3 +133,25 @@ stacked('url(#amihan-gold)', GREEN, GREEN, GOLD[2], 'amihan-logo.svg')
 stacked('url(#amihan-gold)', CREAM, CREAM, GOLD[0], 'amihan-logo-cream.svg')   # on the deep green band
 lockup('url(#amihan-gold)', GREEN, GREEN, GOLD[2], 'amihan-lockup.svg')
 print('wrote', sorted(p.name for p in OUT.glob('amihan-*.svg')))
+
+
+def favicon(name):
+    """the favicon: the emblem in gold and cream on a deep green rounded square, without the fine water lines,
+    so it still reads at 16 to 32 px"""
+    x, y, w, h = VB
+    side = 64
+    pad = 7
+    scale = (side - 2 * pad) / max(w, h)
+    ox = pad + ((side - 2 * pad) - w * scale) / 2 - x * scale
+    oy = pad + ((side - 2 * pad) - h * scale) / 2 - y * scale + 1
+    gold = [k for k in GOLD_PARTS if k != 'water']
+    body = '\n'.join([f'<path fill="url(#amihan-gold)" d="{EMBLEM[k]}"/>' for k in gold] +
+                     [f'<path fill="{CREAM}" d="{EMBLEM[k]}"/>' for k in GREEN_PARTS])
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {side} {side}" width="{side}" height="{side}">{GRAD}'
+           f'<rect width="{side}" height="{side}" rx="14" fill="{GREEN}"/>'
+           f'<g transform="translate({ox:.2f} {oy:.2f}) scale({scale:.5f})">{body}</g></svg>\n')
+    (OUT / name).write_text(svg, encoding='utf-8')
+
+
+favicon('amihan-favicon.svg')
+print('wrote amihan-favicon.svg')
