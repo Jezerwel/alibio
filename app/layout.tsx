@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 import { KitScripts } from '@/components/KitScripts';
 import { directChannelOn, withBase } from '@/lib/site';
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <KitScripts />
+        <Analytics />
       </body>
     </html>
   );
