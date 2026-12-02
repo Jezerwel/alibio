@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { KitScripts } from '@/components/KitScripts';
-import { withBase } from '@/lib/site';
+import { directChannelOn, withBase } from '@/lib/site';
 
 const title = 'Amihan Group of Properties: condos and a resort in the Philippines';
+const howToBook = directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Book on Airbnb.';
 const description =
-  'Six condo residences and a beach resort, from Boracay and Antique to Iloilo, Manila and Davao. See each place and book it on Airbnb.';
+  `Six condo residences and a beach resort, from Boracay and Antique to Iloilo, Manila and Davao. See each place. ${howToBook}`;
 
 export const metadata: Metadata = {
   title,
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     ],
     apple: { url: withBase('/apple-touch-icon.png'), sizes: '180x180' },
   },
-  openGraph: { type: 'website', title, description: 'Seven places to stay across the Philippines, booked on Airbnb.' },
+  openGraph: { type: 'website', title, description: `Seven places to stay across the Philippines. ${howToBook}` },
   twitter: { card: 'summary_large_image' },
   // canonical: add alternates.canonical once the domain is known
   other: { 'site-kind': 'other', 'page-type': 'place', 'page-kind': 'place' },

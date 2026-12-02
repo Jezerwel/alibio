@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CondoDetails } from '@/components/CondoDetails';
-import { peso, type Property } from '@/lib/site';
+import { directChannelOn, peso, type Property } from '@/lib/site';
 import { MapFrame } from './MapFrame';
-import { BookOnAirbnb, PlacePhoto, byNorthToSouth, factsLine, islandOf, islands, markIcon } from './shared';
+import { BookOnAirbnb, BookOnBookingCom, PlacePhoto, RequestToBook, byNorthToSouth, factsLine, islandOf, islands, markIcon } from './shared';
 
 /** how the frame beside the index behaves: follows the pointer, also follows the scroll, or is the map */
 export type FrameMode = 'hover' | 'reads' | 'map';
@@ -81,11 +81,13 @@ export function Register({ mode = 'hover' }: { mode?: FrameMode }) {
                     </div>
                     <p className="v2-row__price"><span data-assumed="">{peso(p.pricePerNight)}</span><span>a night</span></p>
                     <div className="v2-row__actions">
+                      {directChannelOn && <RequestToBook p={p} className="v2-request" />}
                       <CondoDetails condo={p}
                         morph={mode === 'reads' ? { name: morphName, from: () => photoOf(p) } : undefined}>
                         See details
                       </CondoDetails>
                       <BookOnAirbnb p={p} className="v2-book" label="Airbnb" />
+                      <BookOnBookingCom p={p} className="v2-book" label="Booking.com" />
                     </div>
                   </li>
                 );

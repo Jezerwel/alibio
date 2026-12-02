@@ -1,0 +1,3 @@
+# Collect Proof of identity with the Booking request
+
+A **Booking request** carries a photo of the **Guest**'s government ID, because **Staff** decide whether to accept a guest from it before the stay. This is sensitive personal information under the Philippine Data Privacy Act of 2012, so it is collected with the guest's consent for that one stated purpose, kept in private storage that only Staff can read, and deleted automatically: within 24 hours of a request being declined, expiring or cancelled, and 30 days after check-out for a guest who stays. We chose this over checking the ID only at check-in, which holds no ID data at all but would leave Staff accepting strangers sight unseen.

@@ -10,11 +10,11 @@ web
 
 Travelers looking for a place to stay in the Philippines. Most guests are on a trip, but anyone can book: there is no single segment to design for, so a page must work for a holiday family, a work trip and an airport stopover alike.
 
-The guest's job on the site: see what each place is, where it is and what it costs a night, then go to its Airbnb listing to book.
+The guest's job on the site: see what each place is, where it is and what it costs a night, then send Amihan a booking request for their nights, or go to the place's Airbnb (or Booking.com) listing to book there.
 
 ## Product Purpose
 
-The website of Amihan Group of Properties. It shows the group's seven places to stay and sends each guest to that place's Airbnb listing. Success is a guest who finds the right place and opens its Airbnb page.
+The website of Amihan Group of Properties. It shows the group's seven places to stay, takes booking requests on the Direct channel, and sends guests who prefer them to Airbnb or Booking.com. Staff decide on requests and see every place's calendar in the Dashboard. Success is a guest who finds the right place and sends a request Staff can accept, or opens its listing on another channel.
 
 ## Positioning
 
@@ -22,18 +22,19 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 
 ## Operating Context
 
-- Booking, payment, calendars and reviews all live on Airbnb. The site has no booking engine, account, form or payment.
+- Three channels (GLOSSARY.md): Airbnb, Booking.com (for places that have a listing) and the Direct channel on this site. On the Direct channel a guest sends a booking request with a photo of their ID; Staff accept or decline it within 24 hours and send payment details by email. The site takes no money (docs/adr/0002).
+- The channels stay in step through iCal calendar links, read every 15 minutes (docs/adr/0003).
 - Each place links to its own Airbnb listing and to a Google Maps search for its district and city.
 - Guests compare these places with other Airbnb listings, so the facts they compare (type, location, guests, size, price a night, amenities) come first.
 - Check-in from 14:00 (self check-in), check-out by 11:00.
 
 ## Capabilities and Constraints
 
-- **Static site.** Next.js 16 static export; `next build` writes `out/` for any static host. No server, no database.
+- **Server and database.** Next.js 16 on Vercel with Supabase (Postgres, Auth, private Storage) for the Direct channel and the Dashboard (docs/adr/0001). The home page and the privacy notice are still static.
 - **Content lives in `lib/site.ts`.** One resort (Amihan Sol del Mar Resort, Antique) and six residences: Saint Dominique (Iloilo City), SMDC Residence (Pampanga), SMDC Residence (Quezon City), Coastal Coast Residence (Boracay), Megaworld Residence (NAIA, Metro Manila), Megaworld Residence (Davao City).
-- **Booking is Airbnb only.** No direct booking or inquiry flow is planned.
+- **Proof of identity is sensitive personal information** (Data Privacy Act of 2012): collected with consent, kept private, deleted on a schedule (docs/adr/0004). The privacy notice (`/privacy`) is a draft that needs legal review.
 - **Place details** open in a dialog on desktop and a drawer on phones.
-- **Terminology.** The group is "Amihan Group of Properties" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay".
+- **Terminology.** The group is "Amihan Group of Properties" ("Amihan" for short). A "destination" or "place" is any of the seven; a "residence" is a condo unit; "the resort" is Sol del Mar. The main action is "Book a stay"; on a place it is "Request to book". Booking words are defined in GLOSSARY.md.
 - **Not yet supplied:** each place's real Airbnb URL (links open an Airbnb city search until then), the contact email (`hello@amihan.example` is a placeholder) and the site's domain.
 
 ## Brand Commitments
@@ -52,7 +53,7 @@ Open decision (not confirmed by the client). What the repository shows: one grou
 
 ## Product Principles
 
-1. **Airbnb closes the sale.** The site's job ends at a clear, trustworthy hand-off to the right listing; it never imitates a booking engine.
+1. **A person confirms every direct stay.** The site takes requests, not payments; Staff accept each one (replaces "Airbnb closes the sale", docs/adr/0002).
 2. **Facts a guest compares, first.** Place, type, guests, size and price a night are always visible before any mood or story.
 3. **Seven places, one group.** Each place keeps its own character, and the group stays recognisable across all of them.
 4. **Truth over polish.** Stand-in content is labelled as such in the code, and no proof is shown that the group cannot back up.
