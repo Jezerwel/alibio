@@ -1,6 +1,6 @@
 // Amihan Group of Properties: the content in one place. The seven destinations and their names come from the
 // client's brand board (the names are not final). Districts, prices, sizes, amenities, summaries and every
-// photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` with the listing's own link.
+// photograph are stand-ins until the real listings arrive; replace each `airbnbUrl` and `bookingComUrl` (city searches for now) with the listing's own link.
 
 /** the site's path prefix: '' locally, '/alibio' on GitHub Pages (set by the deploy workflow) */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -77,6 +77,7 @@ export const resort: Property = {
   summary: 'Rooms a few steps from the sand on the west coast of Panay, with breakfast and the sea out front.',
   amenities: ['wifi', 'aircon', 'beach', 'breakfast', 'parking'],
   airbnbUrl: 'https://www.airbnb.com/s/Antique--Philippines/homes',
+  bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Antique%2C+Philippines',
   photo: img('f155558653', 'A double bed with white linen and patterned runners in a resort room', 960, 720),
   gallery: [antiqueBeach, culasiShore],
 };
@@ -89,6 +90,7 @@ export const residences: readonly Property[] = [
     summary: 'A two-bedroom unit with a full kitchen and a balcony over Iloilo Business Park.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking', 'washer'],
     airbnbUrl: 'https://www.airbnb.com/s/Iloilo-City--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Iloilo+City%2C+Philippines',
     photo: img('f73183392', 'A kitchen with wood cabinets, a black fridge and a granite island', 960, 657),
     gallery: [iloiloPark],
   },
@@ -99,6 +101,7 @@ export const residences: readonly Property[] = [
     summary: 'A one-bedroom with a separate living room and balcony, an hour from Clark airport.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
     airbnbUrl: 'https://www.airbnb.com/s/Pampanga--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Pampanga%2C+Philippines',
     photo: img('f187101720', 'A living room with a tan sofa, a low table and a balcony door', 960, 640),
   },
   {
@@ -108,6 +111,7 @@ export const residences: readonly Property[] = [
     summary: 'A bright studio with a window wall and a desk, close to the malls and trains of Cubao.',
     amenities: ['wifi', 'aircon', 'kitchen', 'workspace', 'washer'],
     airbnbUrl: 'https://www.airbnb.com/s/Quezon-City--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Quezon+City%2C+Philippines',
     photo: img('f147942740', 'A bright studio with a window wall, plants and a small dining table', 960, 640),
     gallery: [manilaSunset],
   },
@@ -118,6 +122,7 @@ export const residences: readonly Property[] = [
     summary: 'A one-bedroom in Newcoast with a queen bed, a sofa bed and the pool a floor down.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'beach'],
     airbnbUrl: 'https://www.airbnb.com/s/Boracay--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Boracay%2C+Philippines',
     photo: img('f104842288', 'A double bed with white linen between two lamps and an armchair', 960, 720),
     gallery: [seaViewBedroom, whiteBeach],
   },
@@ -128,6 +133,7 @@ export const residences: readonly Property[] = [
     summary: 'A studio suite with a dining table for four, a short ride from the NAIA terminals.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'parking'],
     airbnbUrl: 'https://www.airbnb.com/s/Pasay--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Pasay%2C+Philippines',
     photo: img('f27294315', 'A suite with a dining table for four, an armchair and a bed beyond', 960, 636),
     gallery: [manilaSunset],
   },
@@ -138,6 +144,7 @@ export const residences: readonly Property[] = [
     summary: 'A one-bedroom with a dining corner by the window, in Lanang on the north side of the city.',
     amenities: ['wifi', 'aircon', 'kitchen', 'pool', 'workspace'],
     airbnbUrl: 'https://www.airbnb.com/s/Davao-City--Philippines/homes',
+    bookingComUrl: 'https://www.booking.com/searchresults.html?ss=Davao+City%2C+Philippines',
     photo: img('f165047557', 'A dining corner by a floor-to-ceiling window with shelves and four chairs', 960, 720),
     gallery: [davaoSkyline],
   },
