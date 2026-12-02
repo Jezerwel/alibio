@@ -67,10 +67,18 @@ function Body({ condo, title, close, photoName }: { condo: Property; title: Reac
           <li><span>Check-in</span><span>{site.checkIn}</span></li>
           <li><span>Check-out</span><span>{site.checkOut}</span></li>
         </ul>
-        <a className="btn btn--primary details__book" href={condo.airbnbUrl} target="_blank" rel="noopener">
-          <img className="ic" src={withBase("/assets/icons/airbnb.svg")} alt="" width={20} height={20} />
-          Book on Airbnb
-        </a>
+        <a className="btn btn--primary details__book" href={`/book/${condo.slug}`}>Request to book</a>
+        <p className="details__channels">
+          <span>Also on</span>
+          <a href={condo.airbnbUrl} target="_blank" rel="noopener" aria-label={`${condo.name} on Airbnb`}>
+            <img src={withBase('/assets/icons/airbnb.svg')} alt="" width={18} height={18} />Airbnb
+          </a>
+          {condo.bookingComUrl && (
+            <a href={condo.bookingComUrl} target="_blank" rel="noopener" aria-label={`${condo.name} on Booking.com`}>
+              <img src={withBase('/assets/icons/booking-com.svg')} alt="" width={18} height={18} />Booking.com
+            </a>
+          )}
+        </p>
       </div>
     </div>
   );

@@ -39,6 +39,8 @@ export type Property = {
   summary: string;
   amenities: readonly Amenity[];
   airbnbUrl: string;
+  /** the place's own Booking.com page; the Booking.com button shows only for places that have one */
+  bookingComUrl?: string;
   photo: Photo;
   /** more photographs for the details gallery, after `photo` */
   gallery?: readonly Photo[];
@@ -148,6 +150,9 @@ export const amenityLabel: Record<Amenity, string> = {
   wifi: 'Wi-Fi', aircon: 'Air conditioning', kitchen: 'Kitchen', pool: 'Shared pool', parking: 'Parking',
   workspace: 'Desk for work', washer: 'Washer', beach: 'On or near the beach', breakfast: 'Breakfast',
 };
+
+/** a place by its slug */
+export const destinationBySlug = (slug: string) => destinations.find((p) => p.slug === slug);
 
 export const peso = (n: number) => `₱${n.toLocaleString('en-US')}`;
 

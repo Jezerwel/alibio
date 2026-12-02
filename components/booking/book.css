@@ -1,0 +1,173 @@
+/* The inner pages (request page, privacy) and the request form. Phone first; the register's colours and faces (v2.css). */
+.v2-inner { min-height: 100dvh; display: flex; flex-direction: column; }
+.v2-inner > main { flex: 1; }
+.v2-nav--inner a { color: var(--green); font-weight: 600; }
+.v2-footer--inner { padding-top: 48px; }
+.v2-footer--inner .v2-footer__grid { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* ------------------------------------------------------------------ the request page */
+.book { padding: 28px 0 calc(120px + env(safe-area-inset-bottom, 0px)); }
+.book__head h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.1; text-wrap: balance; max-width: 20ch; }
+.book__head p { margin-top: 8px; color: var(--muted); }
+.book__grid { display: grid; gap: 40px; margin-top: 28px; }
+.book__form { display: grid; gap: 0; min-width: 0; }
+.book__section { padding: 28px 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.book__section h2 { font-size: 24px; line-height: 1.2; }
+.book__section--last { gap: 16px; }
+.book__help { color: var(--muted); font-size: 15px; max-width: 60ch; }
+.book__alert { margin-bottom: 20px; padding: 12px 16px; border-radius: 8px; background: color-mix(in oklab, #b3261e 10%, var(--cream));
+  color: #8c1d18; font-weight: 600; }
+.book__error { color: #8c1d18; font-size: 15px; font-weight: 500; }
+
+/* the calendar (react-day-picker), in the register's colours */
+.book__calendar { outline: none; }
+.book__calendar:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 4px; }
+.book .rdp-root {
+  --rdp-accent-color: var(--green);
+  --rdp-accent-background-color: color-mix(in oklab, var(--green) 12%, var(--cream));
+  --rdp-day-width: min(46px, calc((100vw - 2 * var(--gutter)) / 7));
+  --rdp-day-height: 44px;
+  --rdp-day_button-width: 40px;
+  --rdp-day_button-height: 40px;
+  --rdp-day_button-border-radius: 8px;
+  --rdp-selected-border: 2px solid var(--green);
+  --rdp-today-color: var(--gold);
+  --rdp-disabled-opacity: 0.32;
+  --rdp-months-gap: 40px;
+  font-family: var(--v2-text), system-ui, sans-serif; font-variant-numeric: tabular-nums; margin: 0;
+}
+.book .rdp-caption_label { font-family: var(--v2-display), Georgia, serif; font-weight: 400; font-size: 20px; }
+.book .rdp-weekday { font-size: 13px; color: var(--muted); font-weight: 500; opacity: 1; }
+.book .rdp-day_button { font-size: 16px; transition: background-color 120ms ease, transform 120ms var(--ease-out); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.book .rdp-day_button:active:not(:disabled) { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .book .rdp-day:not(.rdp-disabled):not(.rdp-selected) .rdp-day_button:hover { background: var(--paper); }
+}
+.book .rdp-range_start .rdp-day_button, .book .rdp-range_end .rdp-day_button { background: var(--green); color: var(--cream); border-color: var(--green); }
+.book .rdp-range_middle { background: var(--rdp-accent-background-color); }
+.book .rdp-range_middle .rdp-day_button { border-color: transparent; }
+.book .rdp-taken:not(.rdp-selected) .rdp-day_button { text-decoration: line-through; text-decoration-thickness: 1px; }
+.book .rdp-chevron { fill: var(--green); }
+.book .rdp-button_previous, .book .rdp-button_next { width: 44px; height: 44px; border-radius: 8px; }
+.book__hint { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; min-height: 1lh; color: var(--muted); }
+.book__hint strong { color: var(--ink); font-weight: 600; }
+.book__text-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit;
+  font-weight: 600; color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 5px;
+  text-decoration-color: color-mix(in oklab, var(--green) 35%, transparent); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* guests */
+.book__stepper { display: inline-flex; align-items: center; gap: 4px; justify-self: start; outline: none; }
+.book__stepper output { min-width: 9ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.book__stepper button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color 150ms ease, transform 140ms var(--ease-out); }
+.book__stepper button:active:not(:disabled) { transform: scale(0.92); }
+.book__stepper button:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .book__stepper button:hover:not(:disabled) { background: var(--paper); } }
+
+/* fields: 16px text, so iOS does not zoom into them */
+.book__fields { display: grid; gap: 16px; }
+.book__field { display: grid; gap: 6px; min-width: 0; }
+.book__field label { font-weight: 600; font-size: 15px; }
+.book__field label span { font-weight: 400; color: var(--muted); }
+.book input:not([type="checkbox"]):not([type="file"]), .book select, .book textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); border-radius: 8px;
+  background: #fbf8f3; color: var(--ink); font: 16px/1.4 var(--v2-text), system-ui, sans-serif;
+  transition: border-color 150ms ease, box-shadow 150ms ease; }
+.book textarea { resize: vertical; min-height: 96px; }
+.book input:focus-visible, .book select:focus-visible, .book textarea:focus-visible { outline: none; border-color: var(--green);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--green) 22%, transparent); }
+.book [aria-invalid="true"] { border-color: #b3261e !important; }
+.book input::placeholder { color: color-mix(in oklab, var(--muted) 75%, transparent); }
+
+/* the ID: a large target that opens the camera or files on a phone */
+.book__file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.book__drop { display: grid; justify-items: center; gap: 4px; padding: 28px 16px; border: 1.5px dashed color-mix(in oklab, var(--ink) 30%, transparent);
+  border-radius: 12px; background: #fbf8f3; text-align: center; font-weight: 600; color: var(--green); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out); }
+.book__drop:active { transform: scale(0.99); }
+.book__drop[data-reading] { opacity: 0.7; }
+.book__file-input:focus-visible + * , .book__drop:has(+ .book__file-input:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .book__drop:hover { border-color: var(--green); background: var(--cream); } }
+.book__drop-sub { font-weight: 400; font-size: 14px; color: var(--muted); }
+.book__file { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 12px; background: #fbf8f3; min-width: 0; }
+.book__file img { width: 72px; height: 48px; object-fit: cover; border-radius: 4px; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.book__file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+
+.book__check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; cursor: pointer; }
+.book__check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--green); }
+.book__check a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.book__turnstile:empty { display: none; }
+
+/* the stay's summary: a card beside the form on a wide screen */
+.book__aside { display: none; }
+.book__card { display: grid; gap: 14px; }
+.book__photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+.book__place { font-family: var(--v2-display), Georgia, serif; font-size: 24px; line-height: 1.2; }
+.book__sum { display: grid; gap: 8px; margin: 0; }
+.book__sum div { display: flex; justify-content: space-between; gap: 16px; }
+.book__sum dt { color: var(--muted); }
+.book__sum dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.book__total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; }
+.book__total span:last-child { font-family: var(--v2-display), Georgia, serif; font-weight: 400; font-size: 26px; font-variant-numeric: tabular-nums; }
+.book__fine { color: var(--muted); font-size: 14px; }
+.book__also { font-size: 15px; color: var(--muted); }
+.book__also a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+
+.book__submit { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 8px;
+  background: var(--green); color: var(--cream); font: 600 17px/1 var(--v2-text), system-ui, sans-serif; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: background-color 150ms ease, transform 140ms var(--ease-out), opacity 150ms ease; }
+.book__submit:active:not(:disabled) { transform: scale(0.97); }
+.book__submit:disabled { opacity: 0.7; cursor: progress; }
+@media (hover: hover) and (pointer: fine) { .book__submit:hover:not(:disabled) { background: color-mix(in oklab, var(--green) 86%, var(--ink)); } }
+
+/* the bottom bar on phones and tablets: the total and the button stay in reach of the thumb, clear of the home indicator */
+.book__bar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  background: color-mix(in oklab, var(--cream) 94%, transparent); border-top: 1px solid var(--line);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.book__bar-text { display: grid; line-height: 1.25; min-width: 0; }
+.book__bar-text strong { font-family: var(--v2-display), Georgia, serif; font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; }
+.book__bar-text span { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book__bar .book__submit { flex: none; }
+
+@media (min-width: 640px) {
+  .book__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .book__field--wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .book { padding: 48px 0 112px; }
+  .book__grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+  .book__aside { display: block; position: sticky; top: 104px; }
+  .book__bar { display: none; }
+  .book__card .book__submit { width: 100%; }
+}
+
+/* the sent state: one calm screen */
+.book--sent { padding-bottom: 112px; }
+.book__sent { display: grid; gap: 20px; max-width: 640px; padding-top: 24px; }
+.book__eyebrow { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.book__sent h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.06; }
+.book__lead { font-size: 18px; }
+.book__next { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+.book__sent .v2-request { justify-self: start; min-height: 48px; padding: 0 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .book__sent { animation: book-in 420ms var(--ease-out) both; }
+  @keyframes book-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* ------------------------------------------------------------------ the privacy notice */
+.prose { padding: 40px 0 96px; max-width: 68ch; display: grid; gap: 16px; }
+.prose h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+.prose h2 { font-size: 24px; line-height: 1.2; margin-top: 16px; }
+.prose ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.prose a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.prose__draft { padding: 12px 16px; border-radius: 8px; background: color-mix(in oklab, var(--gold-light) 35%, var(--cream)); font-weight: 600; }
+
+/* the bottom bar must never cover the footer's last line */
+@media (max-width: 1023px) {
+  .v2-inner:has(.book__bar) .v2-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .book { padding-bottom: 40px; }
+}

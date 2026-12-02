@@ -46,6 +46,29 @@ export function BookOnAirbnb({ p, className, label = 'Book on Airbnb' }: { p: Pr
   );
 }
 
+/** the place's Booking.com page, only when it has one */
+export function BookOnBookingCom({ p, className, label = 'Book on Booking.com' }: { p: Property; className?: string; label?: string }) {
+  if (!p.bookingComUrl) return null;
+  return (
+    <a className={className} href={p.bookingComUrl} target="_blank" rel="noopener"
+      aria-label={`Book ${p.name} in ${p.location} on Booking.com`}>
+      <img src={withBase('/assets/icons/booking-com.svg')} alt="" width={18} height={18} loading="lazy" />
+      {label}
+    </a>
+  );
+}
+
+/** the Direct channel: the place's request page on this site */
+export const requestPath = (p: Pick<Property, 'slug'>) => `/book/${p.slug}`;
+
+export function RequestToBook({ p, className, label = 'Request to book' }: { p: Property; className?: string; label?: string }) {
+  return (
+    <a className={className} href={requestPath(p)} aria-label={`Request to book ${p.name} in ${p.location}`}>
+      {label}
+    </a>
+  );
+}
+
 /** a place's stand-in photograph at its published widths */
 export function PlacePhoto({ photo, sizes, className, subject, eager = false }: {
   photo: Photo; sizes: string; className?: string; subject: string; eager?: boolean;

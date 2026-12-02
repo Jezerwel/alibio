@@ -3,7 +3,7 @@
   --cream: #f3eee5; --paper: #e8e0d2; --ink: #1b2620; --muted: #596059;
   --green: #1e3a2b; --gold: #8a6a32; --gold-light: #d8b878;
   --line: color-mix(in oklab, #1b2620 16%, transparent);
-  --gutter: 24px; --wrap: min(1200px, calc(100vw - 2 * var(--gutter)));
+  --gutter: 24px; --wrap: min(1200px, calc(100vw - 2 * var(--gutter) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--cream); color: var(--ink);
   font-family: var(--v2-text), system-ui, sans-serif; font-size: 16px; line-height: 1.6;
@@ -23,7 +23,7 @@ html:has(.v2) body { background: #f3eee5; }
 .v2-logo img { height: 40px; width: auto; }
 .v2-nav { display: flex; gap: 28px; font-weight: 500; }
 .v2-nav a { padding-block: 12px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color 200ms ease; }
-.v2-nav a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .v2-nav a:hover { text-decoration-color: currentColor; } }
 .v2-nav__phone { display: none; }
 @media (max-width: 639px) { .v2-nav .v2-nav__phone { display: inline; } }
 
@@ -59,12 +59,26 @@ html:has(.v2) body { background: #f3eee5; }
 .v2-row[data-active] h3 { color: var(--green); }
 .v2 .tile__details { min-height: 40px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--green); cursor: pointer;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-color: color-mix(in oklab, var(--green) 35%, transparent); }
-.v2 .tile__details:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .v2 .tile__details:hover { text-decoration-color: currentColor; } }
 .v2 .tile__details::after { content: none; }
 .v2-book { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 600;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line); }
-.v2-book:hover { text-decoration-color: currentColor; }
-.v2-book img { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) { .v2-book:hover { text-decoration-color: currentColor; } }
+.v2-book img { width: 18px; height: 18px; }
+
+/* the Direct channel: the row's one filled action; it answers the press at once (scale, 140ms) */
+.v2-request { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-weight: 600;
+  background: var(--green); color: var(--cream); text-decoration: none; transition: background-color 150ms ease, transform 140ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .v2-request:hover { background: color-mix(in oklab, var(--green) 86%, var(--ink)); } }
+.v2-request:active { transform: scale(0.97); }
+.v2-row__actions { align-items: center; }
+
+/* touch: no grey flash, no double-tap wait, no text selection on a long press of a control */
+.v2 :is(a, button) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.v2 :is(button, .v2-request, .v2-book, .v2-nav a) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html:has(.v2) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* landscape phones: the page runs under the notch (viewport-fit=cover), so the content keeps clear of it */
+@media (pointer: coarse) { .v2-request, .v2-book, .v2 .tile__details { min-height: 44px; } }
 
 /* the frame: every photo is stacked; the row in hand wipes up over the last one */
 .v2-index__frame { position: relative; }
@@ -95,7 +109,7 @@ html:has(.v2) body { background: #f3eee5; }
 .v2-footer__tagline { font-family: var(--v2-display), Georgia, serif; font-size: 24px; }
 .v2-footer__links { list-style: none; margin: 0; padding: 0; display: grid; justify-items: end; }
 .v2-footer__links a { display: inline-block; padding-block: 6px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
-.v2-footer__links a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .v2-footer__links a:hover { text-decoration-color: currentColor; } }
 .v2-footer__legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
 @media (max-width: 1023px) {
