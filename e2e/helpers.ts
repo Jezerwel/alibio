@@ -6,7 +6,7 @@ export const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, proc
 const MAILPIT = 'http://127.0.0.1:54324/api/v1';
 
 /** the newest email to an address whose subject contains `subject`, waiting up to 20 s */
-export async function mailTo(to: string, subject: string): Promise<{ Subject: string; Text: string }> {
+export async function mailTo(to: string, subject: string): Promise<{ Subject: string; Text: string; HTML: string }> {
   for (let i = 0; i < 40; i++) {
     const res = await fetch(`${MAILPIT}/search?query=${encodeURIComponent(`to:"${to}" subject:"${subject}"`)}`);
     const list = (await res.json()) as { messages: { ID: string }[] };
@@ -47,3 +47,10 @@ export async function dayButton(page: Page, iso: string) {
 /** a valid 1x1 PNG, the smallest "photo of an ID" the form accepts */
 export const tinyPng = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+
+/** the sign-in link in a sign-in email */
+export function signInLink(mail: { HTML: string }) {
+  const href = /href="([^"]*\/auth\/confirm\?[^"]+)"/.exec(mail.HTML)?.[1];
+  if (!href) throw new Error('no sign-in link in the email');
+  return href.replaceAll('&amp;', '&');
+}

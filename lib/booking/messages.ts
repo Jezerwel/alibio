@@ -37,9 +37,9 @@ export const requestAccepted = (s: StaySummary, paymentMessage: string): Mail =>
   text: `Hello ${s.guestName},\n\n${paymentMessage.trim()}\n\n${lines(s)}${sign}`,
 });
 
-export const requestDeclined = (s: StaySummary, reason: string): Mail => ({
+export const requestDeclined = (s: StaySummary, reason: string, idDeleted: boolean): Mail => ({
   subject: `Your request for ${s.placeName}`,
-  text: `Hello ${s.guestName},\n\nWe are sorry, we cannot accept your request for these dates.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\nWe have deleted the ID you sent us. You are welcome to ask for other dates.${sign}`,
+  text: `Hello ${s.guestName},\n\nWe are sorry, we cannot accept your request for these dates.${reason.trim() ? `\n\n${reason.trim()}` : ''}\n\n${lines(s)}\n\n${idDeleted ? 'We have deleted the ID you sent us.' : 'We will delete the ID you sent us within a day.'} You are welcome to ask for other dates.${sign}`,
 });
 
 export const requestExpired = (s: StaySummary): Mail => ({

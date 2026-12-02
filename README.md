@@ -44,7 +44,9 @@ npm run e2e     # the whole Direct channel in Chrome (Playwright), against the l
 
 ## Production setup
 
-1. **Supabase.** Create a project; run `npx supabase link` and `npx supabase db push` to apply `supabase/migrations/`. In Auth settings, turn sign-ups off, set the Site URL to the site's address and add `<site>/auth/callback` to the redirect URLs, and set custom SMTP to Resend so sign-in emails come from Amihan's domain.
+Until `NEXT_PUBLIC_SUPABASE_URL` is set, the site runs as before: Airbnb is the main button, and `/book`, `/sign-in`, `/dashboard`, `/auth` and the calendar feeds answer 404 (`directChannelOn` in `lib/site.ts`, and `proxy.ts`). So merging is safe before the steps below; the Direct channel appears once they are done.
+
+1. **Supabase.** Create a project; run `npx supabase link` and `npx supabase db push` to apply `supabase/migrations/`. In Auth settings, turn sign-ups off, set the Site URL to the site's address and add `<site>/dashboard` to the redirect URLs, and set custom SMTP to Resend so sign-in emails come from Amihan's domain. In Auth > Email Templates, paste `supabase/templates/magic_link.html` into the Magic Link template: its link goes to `/auth/confirm`, which works when the email is opened on another device or browser (the default template's link does not).
 2. **Timed jobs.** In the Supabase SQL editor, store where the site runs and its job secret:
    `select vault.create_secret('https://<site>', 'site_url'); select vault.create_secret('<CRON_SECRET>', 'cron_secret');`
    Postgres then calls `/api/jobs/sync` and `/api/jobs/housekeeping` every 15 minutes.

@@ -1,7 +1,7 @@
 // The Direct channel end to end: a guest asks on a phone, Staff accept on a laptop, the calendars follow.
 import { createServer, type Server } from 'node:http';
 import { expect, test } from '@playwright/test';
-import { clearMail, dayButton, db, isoIn, mailTo, tinyPng } from './helpers';
+import { clearMail, dayButton, db, isoIn, mailTo, signInLink, tinyPng } from './helpers';
 
 const PLACE = 'coastal-coast';
 const GUEST = 'maria.santos@guest.test';
@@ -85,17 +85,18 @@ test('the form asks for an ID before it sends', async ({ page }) => {
   await expect(page.locator('#e-id')).toHaveText('Add a photo or PDF of a government ID.');
 });
 
-test('Staff sign in by email link, accept, and mark paid', async ({ page }) => {
+test('Staff sign in by email link, accept, mark paid and decline', async ({ page, browser }) => {
+  // the link is asked for in one browser and opened in another, as when a phone opens it from the mail app
+  const asker = await (await browser.newContext()).newPage();
+  await asker.goto('/dashboard');
+  await expect(asker).toHaveURL(/\/sign-in/);
+  await clearMail();
+  await asker.getByLabel('Email').fill(STAFF);
+  await asker.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await expect(asker.getByRole('status')).toContainText('sign-in link is on its way');
+  const link = signInLink(await mailTo(STAFF, 'Sign in'));
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/dashboard');
-  await expect(page).toHaveURL(/\/sign-in/);
-  await page.getByLabel('Email').fill(STAFF);
-  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
-  await expect(page.getByRole('status')).toContainText('sign-in link is on its way');
-  const mail = await mailTo(STAFF, '');
-  const link = /(http[^\s)"]+verify[^\s)"]+)/.exec(mail.Text)?.[1];
-  expect(link, 'magic link in the email').toBeTruthy();
-  await page.goto(link!.replaceAll('&amp;', '&'));
+  await page.goto(link);
   await expect(page).toHaveURL(/\/dashboard$/);
 
   const card = page.locator('.stay', { hasText: 'Maria Santos' });
@@ -120,6 +121,23 @@ test('Staff sign in by email link, accept, and mark paid', async ({ page }) => {
   const id = await page.request.get(`/dashboard/id/${(await db().from('stays').select('id').eq('email', GUEST).single()).data!.id}`, { maxRedirects: 0 });
   expect(id.status()).toBe(307);
   expect(id.headers().location).toContain('/storage/v1/object/sign/proof-of-identity/');
+  // a declined request's ID is deleted at once, and the guest is told so
+  const sb = db();
+  const idPath = `e2e/decline-${Date.now()}.png`;
+  await sb.storage.from('proof-of-identity').upload(idPath, tinyPng, { contentType: 'image/png' });
+  const { data: other } = await sb.rpc('create_booking_request', {
+    p_destination: PLACE, p_check_in: isoIn(50), p_check_out: isoIn(52), p_guests: 2, p_guest_name: 'Jose Reyes',
+    p_email: 'jose.reyes@guest.test', p_phone: '+63 917 000 0000', p_arrival_time: null, p_note: null,
+    p_estimated_total: 9000, p_id_path: idPath,
+  });
+  await page.reload();
+  await page.locator('.stay', { hasText: 'Jose Reyes' }).getByRole('button', { name: 'Decline' }).click();
+  await page.getByRole('dialog', { name: 'Decline Jose Reyes' }).getByRole('button', { name: 'Decline' }).click();
+  await expect(page.getByText(/Declined\. We told Jose Reyes/)).toBeVisible();
+  const { data: declined } = await sb.from('stays').select('id_path, id_deleted_at').eq('id', other!.id).single();
+  expect(declined).toMatchObject({ id_path: null, id_deleted_at: expect.any(String) });
+  expect((await sb.storage.from('proof-of-identity').download(idPath)).error).not.toBeNull();
+  expect((await mailTo('jose.reyes@guest.test', 'Your request')).Text).toContain('We have deleted the ID you sent us.');
 });
 
 test('the Amihan feed exports the stay, and an Airbnb feed blocks nights', async ({ page, request }) => {
@@ -150,10 +168,14 @@ test('Staff see every channel on the calendar and block nights, on a phone', asy
   await page.getByLabel('Email').fill(STAFF);
   await clearMail();
   await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
-  const mail = await mailTo(STAFF, '');
-  await page.goto(/(http[^\s)"]+verify[^\s)"]+)/.exec(mail.Text)![1].replaceAll('&amp;', '&'));
+  await page.goto(signInLink(await mailTo(STAFF, 'Sign in')));
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.screenshot({ path: `${SHOTS}/phone-4-dashboard.png` });
+  // Booking.com takes some of Maria's nights after she paid: Staff are warned, nothing is refused
+  await db().from('blocks').insert({ destination: PLACE, source: 'booking_com', uid: 'e2e-clash@booking.com', check_in: isoIn(12), check_out: isoIn(14), summary: 'CLOSED - Not available' });
+  await page.reload();
+  await expect(page.locator('.stay__clash')).toContainText('Booking.com, ');
+  await page.screenshot({ path: `${SHOTS}/phone-4-dashboard.png`, fullPage: true });
+  await db().from('blocks').delete().eq('uid', 'e2e-clash@booking.com');
 
   await page.getByRole('navigation', { name: 'Dashboard' }).getByRole('link', { name: 'Calendar' }).click();
   await page.getByLabel('Place').selectOption(PLACE);

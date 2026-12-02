@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { SiteShell } from '@/components/SiteShell';
 import { RequestForm } from '@/components/booking/RequestForm';
-import { destinationBySlug } from '@/lib/site';
+import { destinationBySlug, directChannelOn } from '@/lib/site';
 import { manilaToday } from '@/lib/booking/dates';
 import { takenStays } from '@/lib/server/stays';
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BookPage({ params }: Props) {
   const place = destinationBySlug((await params).slug);
-  if (!place) notFound();
+  if (!place || !directChannelOn) notFound();
   await connection(); // availability changes by the minute: never prerender this page
   const now = new Date();
   const taken = await takenStays(place.slug, now);

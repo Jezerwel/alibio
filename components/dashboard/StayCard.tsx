@@ -17,6 +17,22 @@ function timeLeft(until: string, now: number) {
   return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
 }
 
+/** another channel has a booking on some of these nights: check it before saying yes */
+const clashAdvice: Partial<Record<StayView['status'], string>> = {
+  requested: 'Check it before you accept.',
+  awaiting_payment: 'Check it before the guest pays.',
+  paid: 'Check it with the other channel and the guest.',
+};
+
+function Clashes({ clashes, status }: { clashes: string[]; status: StayView['status'] }) {
+  return (
+    <div className="stay__clash" role="note">
+      <p>Shares nights with {clashes.length === 1 ? 'a booking' : 'bookings'} on another channel. {clashAdvice[status]}</p>
+      <ul>{clashes.map((c) => <li key={c}>{c}</li>)}</ul>
+    </div>
+  );
+}
+
 type Panel = null | 'accept' | 'decline' | 'cancel';
 
 export function StayCard({ stay, placeName, defaultPayment, now }: {
@@ -46,6 +62,7 @@ export function StayCard({ stay, placeName, defaultPayment, now }: {
         )}
       </div>
       <p className="stay__place">{placeName}</p>
+      {stay.clashes.length > 0 && <Clashes clashes={stay.clashes} status={stay.status} />}
       <p className="stay__dates">
         {formatDate(stay.checkIn as IsoDate)} to {formatDate(stay.checkOut as IsoDate)}
         <span>{nights} {nights === 1 ? 'night' : 'nights'}, {stay.guests} {stay.guests === 1 ? 'guest' : 'guests'}, {peso(stay.estimatedTotal)}</span>
@@ -91,6 +108,7 @@ export function StayCard({ stay, placeName, defaultPayment, now }: {
       <Sheet open={panel === 'accept'} onOpenChange={(o) => !o && setPanel(null)} title={`Accept ${stay.guestName}`}>
         <form className="sheet__body" onSubmit={(e) => { e.preventDefault(); run(() => acceptRequest(stay.id, text)); }}>
           <p>{placeName}, {formatDate(stay.checkIn as IsoDate)} to {formatDate(stay.checkOut as IsoDate)}. The guest gets this message, then the stay&rsquo;s details. They have 48 hours to pay.</p>
+          {stay.clashes.length > 0 && <Clashes clashes={stay.clashes} status={stay.status} />}
           <label htmlFor={`pm-${stay.id}`} className="sheet__label">Payment message</label>
           <textarea id={`pm-${stay.id}`} value={text} onChange={(e) => setText(e.target.value)} rows={9} required />
           <div className="sheet__actions">
@@ -106,7 +124,7 @@ export function StayCard({ stay, placeName, defaultPayment, now }: {
           e.preventDefault();
           run(() => (panel === 'cancel' ? cancelStay(stay.id, text) : declineRequest(stay.id, text)));
         }}>
-          <p>The nights become free again and we email the guest.{panel === 'decline' ? ' Their ID is deleted within a day.' : ''}</p>
+          <p>The nights become free again and we email the guest. We delete their ID now.</p>
           <label htmlFor={`rs-${stay.id}`} className="sheet__label">Message to the guest <span>(optional)</span></label>
           <textarea id={`rs-${stay.id}`} value={text} onChange={(e) => setText(e.target.value)} rows={4} />
           <div className="sheet__actions">

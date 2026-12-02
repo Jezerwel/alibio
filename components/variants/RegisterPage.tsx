@@ -2,7 +2,7 @@
 import { display, rootFaces, text } from '@/components/fonts';
 import { Register, type FrameMode } from '@/components/variants/Register';
 import { WindField } from '@/components/variants/WindField';
-import { lowestPrice, peso, site, withBase } from '@/lib/site';
+import { directChannelOn, lowestPrice, peso, site, withBase } from '@/lib/site';
 import '@/components/variants/v2.css';
 
 export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMode; wind?: boolean }) {
@@ -32,7 +32,7 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
           <h1>Seven places to stay in the Philippines</h1>
           <p>
             A beach resort and six condo residences, from Pampanga in the north to Davao in the south, from{' '}
-            <span data-assumed="">{peso(lowestPrice)}</span> a night. Ask us directly, or book on Airbnb.
+            <span data-assumed="">{peso(lowestPrice)}</span> a night. {directChannelOn ? 'Ask us directly, or book on Airbnb.' : 'Every one is booked on Airbnb.'}
           </p>
         </div>
         <Register mode={mode} />
@@ -41,13 +41,16 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
       <section className="v2-booking" id="booking" aria-labelledby="v2-booking-h">
         {wind && <WindField tone="green" className="v2-wind" avoid="h2, .v2-booking__text" />}
         <div className="v2-wrap v2-booking__grid">
-          <h2 id="v2-booking-h">Ask us directly, or book on Airbnb</h2>
+          <h2 id="v2-booking-h">{directChannelOn ? 'Ask us directly, or book on Airbnb' : 'Booked and paid on Airbnb'}</h2>
           <div className="v2-booking__text">
-            <p>
+            {directChannelOn ? <p>
               Choose your nights on a place&rsquo;s page and send us a request. We hold the nights for 24 hours and reply
               by email. Once we accept, we send the payment details; you pay nothing before that. Every place is
               also listed on Airbnb, where you book and pay through Airbnb.
-            </p>
+            </p> : <p>
+              Every Amihan property is listed on Airbnb. You book, pay and message the host there, and Airbnb pays
+              the host only after check-in.
+            </p>}
             <dl>
               <div><dt>Check-in</dt><dd>{site.checkIn}</dd></div>
               <div><dt>Check-out</dt><dd>{site.checkOut}</dd></div>
@@ -61,7 +64,7 @@ export function RegisterPage({ mode = 'hover', wind = false }: { mode?: FrameMod
           <img className="v2-footer__logo" src={withBase('/assets/brand/amihan-logo.svg')} alt={site.name} width={900} height={500} />
           <p className="v2-footer__tagline">{site.tagline}</p>
           <ul className="v2-footer__links">
-            <li><a href="/privacy">Privacy</a></li>
+            {directChannelOn && <li><a href="/privacy">Privacy</a></li>}
             <li><a href="https://www.airbnb.com/help" target="_blank" rel="noopener">Airbnb help</a></li>
             <li><a href={`mailto:${site.email}`}>Email us</a></li>
             <li><a href={withBase('/credits')}>Photographs via Wikimedia Commons</a></li>

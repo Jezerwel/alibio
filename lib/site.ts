@@ -151,6 +151,10 @@ export const amenityLabel: Record<Amenity, string> = {
   workspace: 'Desk for work', washer: 'Washer', beach: 'On or near the beach', breakfast: 'Breakfast',
 };
 
+/** the Direct channel and the Dashboard need Supabase. Until a deployment has it, the site stays as it was: Airbnb is
+ *  the main action and the request pages and Dashboard do not exist (NEXT_PUBLIC_ variables are fixed at build time). */
+export const directChannelOn = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
+
 /** a place by its slug */
 export const destinationBySlug = (slug: string) => destinations.find((p) => p.slug === slug);
 

@@ -8,6 +8,7 @@ import { parseIsoDate } from '@/lib/booking/dates';
 import { requestAccepted, requestDeclined, stayCancelled, type Mail } from '@/lib/booking/messages';
 import { effectiveStatus } from '@/lib/booking/rules';
 import { sendMail, siteUrl } from '@/lib/server/mail';
+import { deleteProofOfIdentity } from '@/lib/server/housekeeping';
 import { requireStaff } from '@/lib/server/staff';
 import { summaryOf, type StayRow } from '@/lib/server/stays';
 import { syncCalendars } from '@/lib/server/sync';
@@ -60,7 +61,8 @@ export async function declineRequest(id: string, reason: string): Promise<Action
     status: 'declined', decided_at: now, decided_by: staff.userId, closed_at: now, close_reason: reason.trim() || null,
   });
   if (!moved) return no('This request was already decided or has expired.');
-  const warn = await tell(moved, requestDeclined(summaryOf(moved), reason));
+  const idGone = await deleteProofOfIdentity(moved); // docs/adr/0004: no stay, no reason to keep it
+  const warn = await tell(moved, requestDeclined(summaryOf(moved), reason, idGone));
   revalidatePath('/dashboard', 'layout');
   return ok(`Declined. We told ${moved.guest_name}.${warn}`);
 }
@@ -78,6 +80,7 @@ export async function cancelStay(id: string, reason: string): Promise<ActionResu
   const now = new Date().toISOString();
   const moved = await move(id, ['awaiting_payment', 'paid'], { status: 'cancelled', closed_at: now, close_reason: reason.trim() || null });
   if (!moved) return no('This stay was already cancelled or is not a reservation.');
+  await deleteProofOfIdentity(moved);
   const warn = await tell(moved, stayCancelled(summaryOf(moved), reason));
   revalidatePath('/dashboard', 'layout');
   return ok(`Cancelled. The nights are free again.${warn}`);

@@ -62,6 +62,8 @@ describe('the life of a request', () => {
     const base = { checkOut: d('2026-03-15'), holdUntil: holdUntil(created) };
     expect(idDeleteAfter({ ...base, status: 'requested', closedAt: null })).toBeNull();
     expect(idDeleteAfter({ ...base, status: 'paid', closedAt: null })?.toISOString()).toBe('2026-04-13T16:00:00.000Z');
+    // accepted but not paid yet: the guest may still stay, so the ID is kept as for a stay, never forever
+    expect(idDeleteAfter({ ...base, status: 'awaiting_payment', closedAt: null })?.toISOString()).toBe('2026-04-13T16:00:00.000Z');
     expect(idDeleteAfter({ ...base, status: 'declined', closedAt: new Date('2026-03-01T12:00:00Z') })?.toISOString())
       .toBe('2026-03-02T12:00:00.000Z');
   });

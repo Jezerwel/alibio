@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { directChannelOn } from '@/lib/site';
 import { SiteShell } from '@/components/SiteShell';
 import { SignInForm } from '@/components/dashboard/SignInForm';
 import { currentStaff } from '@/lib/server/staff';
@@ -7,6 +8,7 @@ import { currentStaff } from '@/lib/server/staff';
 export const metadata: Metadata = { title: 'Staff sign-in | Amihan', robots: { index: false } };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ link?: string }> }) {
+  if (!directChannelOn) notFound();
   if (await currentStaff()) redirect('/dashboard');
   const expired = (await searchParams).link === 'expired';
   return (

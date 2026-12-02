@@ -1,6 +1,6 @@
 import 'server-only';
-import { addDays, manilaToday } from '@/lib/booking/dates';
-import { effectiveStatus } from '@/lib/booking/rules';
+import { addDays, formatShort, manilaToday, type IsoDate } from '@/lib/booking/dates';
+import { effectiveStatus, overlaps } from '@/lib/booking/rules';
 import { refOf, type BlockRow, type StayRow } from './stays';
 import { adminClient } from './supabase';
 
@@ -10,6 +10,8 @@ export type StayView = {
   email: string; phone: string; arrivalTime: string | null; note: string | null; estimatedTotal: number;
   hasId: boolean; idDeleted: boolean; status: StayRow['status']; createdAt: string; holdUntil: string;
   paymentMessage: string | null; closeReason: string | null; closedAt: string | null; paidAt: string | null;
+  /** Airbnb or Booking.com bookings that share nights with this stay, e.g. "Airbnb, 12 Mar to 14 Mar" */
+  clashes: string[];
 };
 
 const view = (r: StayRow, now: Date): StayView => ({
@@ -18,8 +20,30 @@ const view = (r: StayRow, now: Date): StayView => ({
   estimatedTotal: r.estimated_total, hasId: !!r.id_path, idDeleted: !!r.id_deleted_at,
   status: effectiveStatus({ status: r.status, holdUntil: new Date(r.hold_until) }, now),
   createdAt: r.created_at, holdUntil: r.hold_until, paymentMessage: r.payment_message, closeReason: r.close_reason,
-  closedAt: r.closed_at, paidAt: r.paid_at,
+  closedAt: r.closed_at, paidAt: r.paid_at, clashes: [],
 });
+
+const channelName = { airbnb: 'Airbnb', booking_com: 'Booking.com' } as const;
+
+/** A stay can share nights with another channel when that channel's calendar changes after the request came in
+ *  (a request over nights already taken is refused). Staff get a warning, not a block: the other booking may be
+ *  this very stay echoed back through our export feed. */
+async function withClashes(stays: StayView[], today: IsoDate): Promise<StayView[]> {
+  const open = stays.filter((s) => ['requested', 'awaiting_payment', 'paid'].includes(s.status) && s.checkOut > today);
+  if (!open.length) return stays;
+  const { data, error } = await adminClient().from('blocks').select('*').in('source', ['airbnb', 'booking_com'])
+    .in('destination', [...new Set(open.map((s) => s.destination))]).gt('check_out', today);
+  if (error) throw error;
+  const blocks = data as BlockRow[];
+  return stays.map((s) => {
+    if (!open.includes(s)) return s;
+    const stay = { checkIn: s.checkIn as IsoDate, checkOut: s.checkOut as IsoDate };
+    const clashes = blocks.filter((b) => b.destination === s.destination && b.source !== 'staff'
+      && overlaps(stay, { checkIn: b.check_in as IsoDate, checkOut: b.check_out as IsoDate }))
+      .map((b) => `${channelName[b.source as keyof typeof channelName]}, ${formatShort(b.check_in as IsoDate)} to ${formatShort(b.check_out as IsoDate)}`);
+    return clashes.length ? { ...s, clashes } : s;
+  });
+}
 
 /** the Requests screen: what waits, what is owed, what is coming, and the last 30 days of the rest */
 export async function requestLists(now = new Date()) {
@@ -29,7 +53,7 @@ export async function requestLists(now = new Date()) {
     .or(`status.in.(requested,awaiting_payment),and(status.eq.paid,check_out.gte.${addDays(today, -30)}),created_at.gte.${since}`)
     .order('check_in');
   if (error) throw error;
-  const all = (data as StayRow[]).map((r) => view(r, now));
+  const all = await withClashes((data as StayRow[]).map((r) => view(r, now)), today);
   return {
     waiting: all.filter((s) => s.status === 'requested').sort((a, b) => a.holdUntil.localeCompare(b.holdUntil)),
     awaiting: all.filter((s) => s.status === 'awaiting_payment'),

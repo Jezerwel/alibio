@@ -86,8 +86,8 @@ export const needsExpiryWarning = (createdAt: Date, now: Date) =>
 export function idDeleteAfter(s: { status: StoredStatus; checkOut: IsoDate; closedAt: Date | null; holdUntil: Date }): Date | null {
   switch (s.status) {
     case 'requested':
-    case 'awaiting_payment':
       return null;
+    case 'awaiting_payment': // accepted: the guest may still stay, so keep it as for a stay until Staff cancel
     case 'paid':
       return new Date(`${addDays(s.checkOut, ID_KEEP_DAYS_AFTER_STAY)}T00:00:00+08:00`);
     case 'expired':

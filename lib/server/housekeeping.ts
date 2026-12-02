@@ -42,11 +42,19 @@ export async function housekeeping(now = new Date()): Promise<HousekeepingResult
       closedAt: row.closed_at ? new Date(row.closed_at) : null,
     });
     if (!after || after > now) continue;
-    const { error } = await db.storage.from('proof-of-identity').remove([row.id_path!]);
-    if (error) { console.error('[housekeeping] could not delete an ID', row.id, error.message); continue; }
-    await db.from('stays').update({ id_path: null, id_deleted_at: now.toISOString() }).eq('id', row.id);
-    idsDeleted++;
+    if (await deleteProofOfIdentity(row, now)) idsDeleted++;
   }
 
   return { expired: expired?.length ?? 0, warned: due.length, idsDeleted };
+}
+
+/** deletes a stay's Proof of identity file and records when; false (and the file stays) if storage refused,
+ *  in which case the next housekeeping run tries again */
+export async function deleteProofOfIdentity(row: Pick<StayRow, 'id' | 'id_path'>, now = new Date()): Promise<boolean> {
+  if (!row.id_path) return true;
+  const db = adminClient();
+  const { error } = await db.storage.from('proof-of-identity').remove([row.id_path]);
+  if (error) { console.error('[id] could not delete an ID', row.id, error.message); return false; }
+  await db.from('stays').update({ id_path: null, id_deleted_at: now.toISOString() }).eq('id', row.id);
+  return true;
 }

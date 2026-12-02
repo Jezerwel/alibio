@@ -14,7 +14,7 @@ export async function sendSignInLink(email: string): Promise<SignInResult> {
   const supabase = await sessionClient();
   const { error } = await supabase.auth.signInWithOtp({
     email: parsed.data,
-    options: { shouldCreateUser: false, emailRedirectTo: `${siteUrl()}/auth/callback?next=/dashboard` },
+    options: { shouldCreateUser: false, emailRedirectTo: `${siteUrl()}/dashboard` },
   });
   if (error && error.status === 429) return { ok: false, message: 'Too many sign-in emails. Wait a minute and try again.' };
   if (error && !/signups not allowed|user not found/i.test(error.message)) console.error('[sign-in]', error.message);
